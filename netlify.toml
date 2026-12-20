@@ -1,0 +1,9 @@
+# FocusFlow portfolio and local-only demo. No Functions, credentials, identity or analytics collector.
+[build]
+  command = "python3 scripts/build-site.py"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PYTHON_VERSION = "3.12"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"

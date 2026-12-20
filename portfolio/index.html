@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore FocusFlow, a free student planner for tasks, habits, study and timed focus sessions. See the development process and try the app in your browser.">
+  <meta name="theme-color" content="#faf7f0">
+  <title>FocusFlow — A student planning project</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="./manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./tour.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></symbol>
+  <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 12 3-4m3-2 2-2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</svg>
+<header class="nav wrap">
+  <a class="brand" href="#top"><img src="./mark.svg" width="36" height="36" alt="">FocusFlow</a>
+  <nav aria-label="Project">
+    <a href="#tour">Screenshots</a><a href="#features">Features</a><a href="#development">Development</a><a href="#privacy">Privacy</a>
+  </nav>
+  <a class="btn compact" href="./app/">Open app <svg aria-hidden="true"><use href="#open"/></svg></a>
+</header>
+<main id="main">
+  <div class="landscape">
+    <div class="hero wrap">
+      <h1>Focus<em>Flow</em></h1>
+      <p>A student planner that brings assignments, habits,<br class="wide"> and focus sessions into one daily workspace.</p>
+      <div class="actions">
+        <a class="btn dark" href="./app/">Try the demo <svg aria-hidden="true"><use href="#open"/></svg></a>
+        <a class="btn outline" href="#tour">Explore the project <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+    <section id="tour" aria-label="Screenshot tour" class="gallery">
+      <div class="frame">
+        <button id="enlarge" aria-label="Enlarge dashboard screenshot" type="button">
+          <img id="screen" src="./images/dashboard.png" alt="A dark dashboard shows the field report as the next priority and a button to start a focus session." width="1360" height="880">
+          <span class="enlarge-icon"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="selectors" role="group" aria-label="Select a screenshot">
+        <button type="button" data-screen="dashboard" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>Dashboard</button>
+        <button type="button" data-screen="calendar" aria-pressed="false"><svg aria-hidden="true"><use href="#date"/></svg>Planner</button>
+        <button type="button" data-screen="pomodoro" aria-pressed="false"><svg aria-hidden="true"><use href="#timer"/></svg>Timer</button>
+        <button type="button" data-screen="study" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg>Study</button>
+      </div>
+      <p class="caption" aria-live="polite">Pick three priorities and start with the first one.</p>
+      <p class="sample">Screenshots use fictional study records. The demo opens your own browser workspace.</p>
+      <noscript><p>View the <a href="./images/calendar.png">planner</a>, <a href="./images/pomodoro.png">timer</a> and <a href="./images/study.png">study</a> screenshots.</p></noscript>
+    </section>
+  </div>
+  <section id="features" class="section wrap">
+    <div class="eyebrow">Features</div>
+    <h2>From a deadline to a <em>study session.</em></h2>
+    <div class="features">
+      <article>
+        <svg aria-hidden="true"><use href="#date"/></svg>
+        <h3>Find a time that fits</h3>
+        <p>Imagine a field report due on Friday and rehearsal on Wednesday. Add both to the planner. The schedule preview looks for a free block around timed events and lets you review it before saving.</p>
+        <button type="button" class="text-link" data-jump="calendar">See the planner <svg aria-hidden="true"><use href="#open"/></svg></button>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#timer"/></svg>
+        <h3>Work in short blocks</h3>
+        <p>Choose a priority, start a Pomodoro and note distractions as they come up. Pause for a break or switch to an immersive timer. Completed sessions appear in focus history.</p>
+        <button type="button" class="text-link" data-jump="pomodoro">See the timer <svg aria-hidden="true"><use href="#open"/></svg></button>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#book"/></svg>
+        <h3>Review the week</h3>
+        <p>Turn on Student tools to connect assignments to subjects and track revision for exams. Compare recorded minutes with weekly goals, then decide what needs another session.</p>
+        <button type="button" class="text-link" data-jump="study">See study tools <svg aria-hidden="true"><use href="#open"/></svg></button>
+      </article>
+    </div>
+    <aside class="tip">
+      <strong>Try it in a minute</strong>
+      <p>Choose <b>Add your first task</b>, enter “Draft the field report” and save. Open <b>Planner</b> to see it on today’s calendar, then start a <b>Pomodoro</b>.</p>
+      <a class="btn dark" href="./app/">Open demo <svg aria-hidden="true"><use href="#open"/></svg></a>
+    </aside>
+  </section>
+  <section id="development" class="section wrap split">
+    <div>
+      <div class="eyebrow">Development</div>
+      <h2>Behind the <em>build.</em></h2>
+      <p>FocusFlow is my personal project. The question behind it is simple. After writing down everything due this week, how do you decide what to do with the next 25 minutes?</p>
+      <p>For this release, I chose to keep the app free, preserve the existing tools and show what they do without exposing private records. I used AI assistance for development and release work, including this portfolio, its landscape illustration and automated checks.</p>
+    </div>
+    <ol class="process">
+      <li><h3>One file for the app</h3><p>A Python build combines HTML, CSS and JavaScript modules into one document. It embeds the font and icons and generates a browser security policy for that exact script.</p></li>
+      <li><h3>A calendar that checks twice</h3><p>A suggested time can go stale while a student is reviewing it. The planner checks the saved events again before applying a schedule so a new conflict can stop the save.</p></li>
+      <li><h3>Testing what can go wrong</h3><p>Playwright tests use disposable workspaces to exercise interrupted saves, competing tabs and invalid backups. Other checks cover keyboard navigation and the layout at phone and desktop widths.</p></li>
+    </ol>
+  </section>
+  <section id="privacy" class="section wrap split">
+    <div>
+      <div class="eyebrow">Privacy</div>
+      <h2>Your data stays<br>in <em>your browser.</em></h2>
+      <a class="btn dark" href="./app/">Try FocusFlow <svg aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
+    <div class="privacy-copy">
+      <h3>Use examples in the demo</h3>
+      <p>Anyone sharing this browser profile can see the same records. Clearing site data can erase them. Export a backup in Settings before switching devices or addresses. Backups are readable JSON files, so keep them private.</p>
+      <h3>What connects to the internet</h3>
+      <p>The host receives ordinary web requests. The workspace has no analytics service or cloud sync. The local assistant uses rules on your device and reads records only with your permission. Live AI is off here.</p>
+      <p>Loading a break player contacts Spotify or Apple Music. Those providers have their own privacy policies. The music player is optional.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="./mark.svg" width="30" height="30" alt="">FocusFlow</a>
+  <a href="./licenses.txt">Third-party licenses</a>
+  <a href="#top">Back to top</a>
+</footer>
+<dialog aria-label="Full screenshot" id="viewer">
+  <form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form>
+  <div class="full" role="region" tabindex="0" autofocus aria-label="Screenshot. Use the arrow keys to scroll and Escape to close.">
+    <img width="1360" height="880" alt="">
+  </div>
+</dialog>
+</body>
+</html>

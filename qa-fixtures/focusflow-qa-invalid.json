@@ -1,0 +1,9 @@
+{
+  "app": "FocusFlow",
+  "version": "5.14",
+  "format": 1,
+  "schemaVersion": 2,
+  "data": {
+    "focusflowV5Tasks": "[{\"id\":\"qa-invalid\",\"title\":\"\",\"date\":\"2026-13-01\"}]"
+  }
+}

@@ -1,0 +1,25 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results'),HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_19.html'),'utf8');
+const axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']});const ctx=await browser.newContext({reducedMotion:'reduce',timezoneId:'Asia/Kolkata'}),errors=[];
+ ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));await ctx.route('**/*',r=>r.fulfill({contentType:'text/html',body:r.request().url().startsWith('https://focusflow.test/')?HTML:'<!doctype html><title>Player fixture</title>'}));
+ const p=await ctx.newPage();await p.clock.install({time:new Date('2026-11-21T03:30:00Z')});await p.addInitScript(()=>{
+  localStorage.setItem('focusflowPreferences',JSON.stringify({studentMode:true}));localStorage.setItem('focusflowHabits','[]');localStorage.setItem('focusflowSubjects',JSON.stringify([{id:'math',name:'Mathematics',color:'violet',weeklyGoalMinutes:120,archived:false}]));
+  localStorage.setItem('focusflowV5Tasks',JSON.stringify([{id:'exam',title:'Mathematics exam',date:'2026-11-25',time:'10:00',duration:120,priority:'high',done:false,subjectId:'math',academicKind:'exam',subtasks:[{id:'step',title:'Revise equations',done:false}]},{id:'study',title:'Practice equations',date:'2026-11-21',time:'11:00',duration:45,priority:'normal',done:false,subjectId:'math',academicKind:'study',examId:'exam'},{id:'assign',title:'Mathematics assignment',date:'',time:'',duration:30,priority:'normal',done:false,subjectId:'math',academicKind:'assignment',dueDate:'2026-11-23',dueTime:'17:00'}]));
+  localStorage.setItem('focusflowStudyLog',JSON.stringify([{id:'log',subjectId:'math',source:'manual',startedAt:'2026-11-20T04:30:00Z',endedAt:'2026-11-20T05:30:00Z',minutes:60,notes:'Practised equations'}]));localStorage.setItem('focusflowRevisionTopics',JSON.stringify([{id:'topic',title:'Equations',subjectId:'math',examId:'exam',history:[{id:'entry',at:'2026-11-20T08:00:00Z',confidence:4,notes:'Reviewed examples'}]}]));
+ });await p.goto('https://focusflow.test/app');await p.waitForFunction(()=>window.FF?.ready);await p.evaluate(require('node:fs').readFileSync(axePath,'utf8'));const results=[];
+ async function scan(width,theme,state){const violations=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(x=>({id:x.id,impact:x.impact,help:x.help,nodes:x.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});results.push({width,theme,state,violations});if(violations.length)console.log(JSON.stringify(results.at(-1)))}
+ for(const width of [390,768,1440])for(const theme of ['light','dark']){
+  await p.setViewportSize({width,height:1000});await p.evaluate(t=>applyGlobalTheme(t),theme);
+  for(const tab of ['overview','subjects','exams','revision','reports']){await p.evaluate(tab=>{showPage('study');FF.student.chooseTab(tab)},tab);await p.locator('#st-'+tab).waitFor({state:'visible'});if(tab==='revision')await p.locator('#stTopicList summary').click();await scan(width,theme,'study '+tab)}
+  for(const page of ['dashboard','tasks','settings']){await p.evaluate(page=>showPage(page),page);await scan(width,theme,page)}
+  await p.evaluate(()=>showPage('calendar'));for(const view of ['month','week','day']){await p.locator('.ff3-view-button[data-view="'+view+'"]').click();await scan(width,theme,'calendar '+view)}
+  for(const mode of ['study','short','long']){await p.evaluate(mode=>{showPage('pomodoro');setPomodoroMode(mode)},mode);await scan(width,theme,'pomodoro '+mode)}
+  for(const fn of ['openSubject','openLog','openTopic']){await p.evaluate(fn=>FF.student[fn](),fn);await scan(width,theme,fn+' dialog');await p.keyboard.press('Escape')}
+  await p.evaluate(()=>FF.student.openRevision('topic'));await scan(width,theme,'revision dialog');await p.keyboard.press('Escape');
+  await p.evaluate(()=>openTaskEditor('assign'));await scan(width,theme,'assignment task dialog');await p.keyboard.press('Escape');
+  await p.evaluate(()=>openTaskEditor('exam'));await scan(width,theme,'exam task dialog');await p.keyboard.press('Escape');
+ }
+ assert.deepEqual(errors,[]);const report={artifactSha256:crypto.createHash('sha256').update(HTML).digest('hex'),engine:'axe-core in Chromium',states:results.length,violations:results.reduce((n,x)=>n+x.violations.length,0),results,limitations:'Automated checks do not replace real screen-reader testing or physical mobile device testing.'};fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'student-accessibility-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({states:report.states,violations:report.violations}));await browser.close();process.exitCode=report.violations?1:0;
+})().catch(e=>{console.error(e);process.exit(1)});

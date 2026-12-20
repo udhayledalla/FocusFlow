@@ -1,0 +1,37 @@
+name: Check FocusFlow
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    # Only standard public-repository runs. No deployments or credentials.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run test:build
+      - run: npm run test:deployment
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Test the site and the offline assistant
+        run: |
+          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npm run test:site
+          FOCUSFLOW_ENGINE=firefox npm run test:site
+          FOCUSFLOW_ENGINE=webkit npm run test:site
+          npm run test:local-assistant
+          npm run test:rc

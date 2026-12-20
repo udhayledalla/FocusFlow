@@ -1,0 +1,30 @@
+{
+  "app": "FocusFlow",
+  "version": "5.15",
+  "format": 1,
+  "schemaVersion": 2,
+  "kind": "backup",
+  "exportedAt": "2026-12-06T15:50:21+00:00",
+  "manifest": {
+    "keys": [
+      "focusflowCalendarEvents",
+      "focusflowHabits",
+      "focusflowPreferences",
+      "focusflowRevisionTopics",
+      "focusflowStudyLog",
+      "focusflowSubjects",
+      "focusflowV5FocusLog",
+      "focusflowV5Tasks"
+    ]
+  },
+  "data": {
+    "focusflowV5Tasks": "[{\"id\":\"qa-task-inbox\",\"title\":\"[QA] Collect paper samples\",\"date\":\"\",\"time\":\"\",\"duration\":30,\"priority\":\"normal\",\"done\":false,\"tags\":[\"qa\"]},{\"id\":\"qa-task-draft\",\"title\":\"[QA] Sketch a mock field report\",\"date\":\"2026-12-06\",\"time\":\"09:00\",\"duration\":30,\"priority\":\"high\",\"done\":false,\"tags\":[\"qa\"],\"description\":\"Synthetic notes about an imaginary walk.\",\"subtasks\":[{\"id\":\"qa-sub-outline\",\"title\":\"Outline\",\"done\":true},{\"id\":\"qa-sub-labels\",\"title\":\"Add sample labels\",\"done\":false}]},{\"id\":\"qa-task-complete\",\"title\":\"[QA] Name the test project\",\"date\":\"2026-12-05\",\"time\":\"\",\"duration\":30,\"priority\":\"normal\",\"done\":true,\"tags\":[\"qa\"],\"completedAt\":\"2026-12-05T11:00:00+05:30\"},{\"id\":\"qa-task-assignment\",\"title\":\"[QA] Practice worksheet\",\"date\":\"2026-12-07\",\"time\":\"\",\"duration\":30,\"priority\":\"normal\",\"done\":false,\"tags\":[\"qa\"],\"subjectId\":\"qa-subject-map\",\"academicKind\":\"assignment\",\"dueDate\":\"2026-12-09\",\"dueTime\":\"16:00\"},{\"id\":\"qa-task-exam\",\"title\":\"[QA] Practice quiz\",\"date\":\"2026-12-13\",\"time\":\"10:00\",\"duration\":30,\"priority\":\"normal\",\"done\":false,\"tags\":[\"qa\"],\"subjectId\":\"qa-subject-map\",\"academicKind\":\"exam\"}]",
+    "focusflowHabits": "[{\"id\":\"qa-habit-read\",\"name\":\"[QA] Read a sample page\",\"category\":\"Study\",\"createdDate\":\"2026-11-28\",\"schedule\":\"daily\",\"history\":{\"2026-12-03\":true,\"2026-12-05\":true},\"skipped\":{\"2026-12-04\":true},\"journal\":{\"2026-12-05\":\"I read a page about an imaginary island.\"}},{\"id\":\"qa-habit-walk\",\"name\":\"[QA] Walk the practice route\",\"category\":\"Health\",\"createdDate\":\"2026-11-28\",\"schedule\":\"weekly\",\"weeklyGoal\":3,\"weekdays\":[0,1,2,3,4,5,6],\"history\":{\"2026-12-04\":true},\"skipped\":{},\"journal\":{}}]",
+    "focusflowCalendarEvents": "[{\"id\":\"qa-event-lab\",\"title\":\"[QA] Practice lab\",\"start\":\"2026-12-06\",\"time\":\"14:00\",\"duration\":45,\"repeat\":\"weekly\",\"end\":\"2027-01-03\",\"lead\":null,\"exceptions\":{\"2026-12-13\":null}},{\"id\":\"qa-event-review\",\"title\":\"[QA] Synthetic review day\",\"start\":\"2026-12-07\",\"time\":\"\",\"duration\":0,\"repeat\":\"none\",\"end\":\"\",\"lead\":null,\"exceptions\":{}}]",
+    "focusflowV5FocusLog": "[{\"id\":\"qa-focus-a\",\"date\":\"2026-12-05\",\"at\":\"2026-12-05T09:25:00+05:30\",\"minutes\":25,\"notes\":\"[QA] Drafted a sample outline.\",\"subjectId\":\"qa-subject-map\"},{\"id\":\"qa-focus-b\",\"date\":\"2026-12-04\",\"at\":\"2026-12-04T10:15:00+05:30\",\"minutes\":15,\"notes\":\"[QA] Sketched sample icons.\",\"subjectId\":\"qa-subject-design\"}]",
+    "focusflowSubjects": "[{\"id\":\"qa-subject-map\",\"name\":\"[QA] Imaginary Cartography\",\"color\":\"teal\",\"weeklyGoalMinutes\":90},{\"id\":\"qa-subject-design\",\"name\":\"[QA] Paper Design\",\"color\":\"amber\",\"weeklyGoalMinutes\":60}]",
+    "focusflowStudyLog": "[{\"id\":\"qa-study-a\",\"source\":\"manual\",\"subjectId\":\"qa-subject-map\",\"startedAt\":\"2026-12-05T13:00:00+05:30\",\"endedAt\":\"2026-12-05T13:20:00+05:30\",\"minutes\":20,\"notes\":\"[QA] Reviewed symbols.\"}]",
+    "focusflowRevisionTopics": "[{\"id\":\"qa-topic-a\",\"subjectId\":\"qa-subject-map\",\"title\":\"[QA] Map symbols\",\"examId\":\"qa-task-exam\",\"history\":[{\"id\":\"qa-revision-a\",\"at\":\"2026-12-05T13:20:00+05:30\",\"confidence\":3,\"notes\":\"Synthetic review.\"}]}]",
+    "focusflowPreferences": "{\"studentMode\":true,\"workspaceMode\":\"student\",\"dailyIntent\":\"QA – use invented records only\"}"
+  }
+}
