@@ -34,11 +34,13 @@
 <main id="main">
   <div class="landscape">
     <div class="hero wrap">
+      <div class="tagline">Built by a student, for students.</div>
       <h1>Focus<em>Flow</em></h1>
       <p>A student planner that brings assignments, habits,<br class="wide"> and focus sessions into one daily workspace.</p>
       <div class="actions">
         <a class="btn dark" href="./app/">Try the demo <svg aria-hidden="true"><use href="#open"/></svg></a>
         <a class="btn outline" href="#tour">Explore the project <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="btn outline source" href="https://github.com/udhayledalla/FocusFlow" rel="noreferrer">View on GitHub <svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
     </div>
     <section id="tour" aria-label="Screenshot tour" class="gallery">
@@ -82,18 +84,24 @@
         <button type="button" class="text-link" data-jump="study">See study tools <svg aria-hidden="true"><use href="#open"/></svg></button>
       </article>
     </div>
-    <aside class="tip">
-      <strong>Try it in a minute</strong>
-      <p>Choose <b>Add your first task</b>, enter “Draft the field report” and save. Open <b>Planner</b> to see it on today’s calendar, then start a <b>Pomodoro</b>.</p>
+    <section class="tip" aria-labelledby="walkthrough">
+      <h3 id="walkthrough">Demo walkthrough</h3>
+      <ol>
+        <li>Choose <b>Add your first task</b> and save “Draft the field report”.</li>
+        <li>Open <b>Planner</b> to find it on today’s calendar.</li>
+        <li>Start a <b>Pomodoro</b> and write the first paragraph.</li>
+      </ol>
       <a class="btn dark" href="./app/">Open demo <svg aria-hidden="true"><use href="#open"/></svg></a>
-    </aside>
+    </section>
   </section>
   <section id="development" class="section wrap split">
     <div>
       <div class="eyebrow">Development</div>
-      <h2>Behind the <em>build.</em></h2>
-      <p>FocusFlow is my personal project. The question behind it is simple. After writing down everything due this week, how do you decide what to do with the next 25 minutes?</p>
-      <p>For this release, I chose to keep the app free, preserve the existing tools and show what they do without exposing private records. I used AI assistance for development and release work, including this portfolio, its landscape illustration and automated checks.</p>
+      <h2>How FocusFlow <em>came to life.</em></h2>
+      <p>I started with a question I face as a student. If I’ve got 25 minutes before my next class and a report due on Friday, what can I finish now?</p>
+      <p>A due date tells me when to hand in the report. I still need to pick a first step, find a gap in my day and get started. That’s why FocusFlow brings tasks, the planner and a focus timer together.</p>
+      <p>For the public demo, I wanted students to try that whole sequence for free, without creating an account or sharing their schedules.</p>
+      <p><strong>AI-assisted development.</strong> I set the project priorities. OpenAI Codex helped review code, build this portfolio, add demo safeguards, write documentation and run tests. An AI image tool created the mountain landscape. The screenshots show the working app with fictional tasks.</p>
     </div>
     <ol class="process">
       <li><h3>One file for the app</h3><p>A Python build combines HTML, CSS and JavaScript modules into one document. It embeds the font and icons and generates a browser security policy for that exact script.</p></li>
@@ -117,10 +125,13 @@
   </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#top"><img src="./mark.svg" width="30" height="30" alt="">FocusFlow</a>
+  <a class="brand" href="#top"><img src="./mark.svg" width="30" height="30" alt="">FocusFlow <span>v5.19</span></a>
   <a href="https://github.com/udhayledalla/FocusFlow" rel="noreferrer">GitHub</a>
+  <a href="./app/">Launch demo</a>
+  <a href="#privacy">Privacy</a>
   <a href="./licenses.txt">Third-party licenses</a>
   <a href="#top">Back to top</a>
+  <small>Records stay in this browser profile. Use fictional tasks on shared devices.</small>
 </footer>
 <dialog aria-label="Full screenshot" id="viewer">
   <form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form>
