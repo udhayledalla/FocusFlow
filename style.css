@@ -33,7 +33,8 @@ h1,h2{font-family:var(--serif);font-weight:normal;line-height:1;letter-spacing:-
 h1{font-size:clamp(96px,9.45vw,168px);letter-spacing:-.044em;padding-right:.07em}
 h1 em{letter-spacing:-.046em}
 .hero p{font-size:clamp(19px,1.5vw,24px);line-height:1.5;letter-spacing:-.025em;font-weight:500;color:#494337;margin:19px auto 27px}
-.actions{gap:13px;justify-content:center}
+.tagline{font-size:14px;font-weight:650;color:var(--ochre);margin-bottom:12px}
+.actions{flex-wrap:wrap;gap:13px;justify-content:center}
 .gallery{margin:auto;text-align:center;width:min(76%,1040px)}
 .frame{padding:7px;background:#fffdf7bc;border-radius:25px;box-shadow:0 24px 65px #4b2e0b1c,0 5px 12px #301d0a12;border:1px solid #fffdf4}
 #enlarge{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;cursor:zoom-in}
@@ -61,9 +62,9 @@ h3{font-size:clamp(21px,1.6vw,25px);line-height:1.28;letter-spacing:-.045em;marg
 .text-link{font-size:15px;font-weight:750;gap:8px;margin-top:auto;padding-top:20px}
 .text-link svg{width:16px;height:16px}
 .tip{padding:28px 36px;gap:4%;background:#f1e7d3;border-radius:20px}
-.tip strong{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.1;letter-spacing:-.05em;flex:0 0 140px}
+.tip h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.1;letter-spacing:-.05em;flex:0 0 170px}
 .tip .btn{flex:none}
-.tip p{margin:0;font-size:15px;color:#40372b}
+.tip ol{margin:0;padding-left:1.4em;line-height:1.7;font-size:15px;color:#40372b}
 .split{display:grid;grid-template-columns:41% 49%;gap:10%}
 .split h2{margin-bottom:30px}
 .process{counter-reset:steps;list-style:none;margin:0;padding:0}
@@ -72,7 +73,9 @@ h3{font-size:clamp(21px,1.6vw,25px);line-height:1.28;letter-spacing:-.045em;marg
 .process li+li{margin-top:30px;border-top:1px solid var(--rule);padding-top:30px}
 .process li+li:before{top:26px}
 .privacy-copy h3:not(:first-child){margin-top:30px}
-footer{border-top:1px solid var(--rule);padding:32px 0;gap:32px;font-size:14px;font-weight:650}
+footer{flex-wrap:wrap;border-top:1px solid var(--rule);padding:32px 0;gap:10px 32px;font-size:14px;font-weight:650}
+footer small,footer .brand span{font-size:13px;color:var(--text);font-weight:500;letter-spacing:normal}
+footer small{width:100%}
 footer .brand{font-size:20px;margin-right:auto}
 dialog{border:none;background:none;padding:0;max-width:96vw;max-height:96dvh;color:#fff}
 dialog::backdrop{background:#0c0b09ef}
@@ -99,6 +102,8 @@ body:has(dialog[open]){overflow:hidden}
  .brand{font-size:21px;gap:8px}
  .brand img{width:32px;height:32px}
  .hero{padding-top:28px}
+ .actions .source{margin-inline:20%;min-height:40px;background:var(--paper)}
+ footer .brand{width:100%}
  .hero p{font-size:18px}
  .features,.split{display:block}
  .features{margin:35px 0 42px}
@@ -107,7 +112,7 @@ body:has(dialog[open]){overflow:hidden}
  .features article>svg{position:absolute;left:0;top:4px;width:28px;height:28px}
  .text-link{padding-top:9px}
  .tip{flex-direction:column;align-items:flex-start;gap:18px}
- .tip strong{flex:auto}
+ .tip h3{flex:auto}
  .process,.privacy-copy{margin-top:38px}
  .process li{padding-left:46px}
  .selectors button{padding:0 14px}
@@ -119,13 +124,13 @@ body:has(dialog[open]){overflow:hidden}
  nav{justify-content:space-between;gap:4px;font-size:clamp(11px,3.2vw,14px)}
  h1{font-size:clamp(67px,18vw,94px)}
  h2{font-size:clamp(40px,11vw,56px)}
- .hero{padding:33px 0 90px}
+ .hero{padding:22px 0 56px}
  .hero p{font-size:17px;line-height:1.5;max-width:22em;margin:19px auto 23px}
  .wide{display:none}
  .actions{gap:8px}
  .actions .btn{padding:0 clamp(9px,3.5vw,19px);min-height:46px;gap:7px;font-size:clamp(12px,3.35vw,15px);white-space:nowrap}
  .actions svg{width:15px}
- .landscape:before{top:auto;bottom:calc(100% - 440px);height:clamp(166px,46vw,244px);background-size:100% 100%;mask-image:linear-gradient(transparent 5%,#0002 22%,black 43%,black 83%,transparent)}
+ .landscape:before{top:auto;bottom:calc(100% - 485px);height:clamp(166px,46vw,244px);background-size:100% 100%;mask-image:linear-gradient(transparent 5%,#0002 22%,black 43%,black 83%,transparent)}
  .outline{background:#faf7f0e0}
  .gallery{width:93%}
  .frame{padding:4px;border-radius:14px}
@@ -137,7 +142,7 @@ body:has(dialog[open]){overflow:hidden}
  .sample,.caption{padding:0 4%}
  .sample{font-size:13px;line-height:1.6}
  .section p{font-size:15px}
- footer{flex-wrap:wrap;column-gap:24px;row-gap:12px}
+ footer{gap:12px 24px}
  footer .brand{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
