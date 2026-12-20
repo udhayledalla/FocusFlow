@@ -16,10 +16,14 @@ def render(demo=False):
     modules = json.loads((SOURCE / 'order.json').read_text(encoding='utf-8'))
     script = '\n'.join((SOURCE / (name + '.js')).read_text(encoding='utf-8') for name in modules)
     if demo:
+        # Resolve the static capability file under the portfolio's own base path.
+        script = script.replace("fetch('/api/foundation'", "fetch('../api/foundation'")
+        script = "if (window.self !== window.top) { document.documentElement.hidden = true; throw Error('Open the demo in its own tab.'); }\n" + script
         script += '\n' + (ROOT / 'deployment/demo.js').read_text(encoding='utf-8')
     subprocess.run(['node', '--check', '-'], input=script.encode(), check=True)
     html = (SOURCE / 'frame.html').read_text(encoding='utf-8')
     if demo:
+        html = html.replace('<head>', '<head><meta name="referrer" content="no-referrer">', 1)
         # Avoid a browser's default /favicon.ico request under the data-only image policy.
         icon = base64.b64encode((ROOT / 'portfolio/mark.svg').read_bytes()).decode('ascii')
         html = html.replace('<title>', f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{icon}">\n<title>', 1)

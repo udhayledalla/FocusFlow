@@ -2,7 +2,7 @@
 
 **A free, local-first planner for students.** FocusFlow turns a list of assignments, events and habits into a plan for the next study session. It runs in a browser without a sign-up.
 
-[Run locally](#run-locally) · [User guide](docs/USER-GUIDE.md) · [How it works](#how-it-works) · [Privacy](docs/PRIVACY-SECURITY.md) · [Static hosting](docs/DEPLOYMENT.md)
+[Live portfolio](https://udhayledalla.github.io/FocusFlow/) · [Try the demo](https://udhayledalla.github.io/FocusFlow/app/) · [Run locally](#run-locally) · [User guide](docs/USER-GUIDE.md) · [How it works](#how-it-works) · [Privacy](docs/PRIVACY-SECURITY.md) · [Static hosting](docs/DEPLOYMENT.md)
 
 [![The FocusFlow dashboard showing three priorities, a focus action and the daily plan](portfolio/images/dashboard.png)](portfolio/images/dashboard.png)
 

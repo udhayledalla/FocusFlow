@@ -1,6 +1,10 @@
 # Static deployment
 
-Use a dedicated HTTPS site with its own origin. The build assumes the host serves the site at the domain root. A GitHub repository subpath would change the location of the capability file. The demo needs no paid provider or backend.
+## GitHub Pages release
+
+The public repository uses the root of the gh-pages branch. Build and test first. Copy only the generated dist files to a clean publishing directory, omit _headers, add an empty .nojekyll, and set the 404 page's recovery link to /FocusFlow/app/. Push that directory to gh-pages. Updating main runs checks and does not replace the live deployment. The demo resolves its capability file relative to its parent directory. It needs no backend.
+
+GitHub Pages ignores custom header files. The HTML includes a content security policy and a no-referrer policy. The demo blocks framed use in its script. Other sites on the same GitHub Pages hostname share the browser storage origin. Use fictional records and a separate browser profile. Use a dedicated origin with custom response headers for sensitive use. The HTTPS test below assumes a domain-root host with header support.
 
 ## Rebuild and review
 
