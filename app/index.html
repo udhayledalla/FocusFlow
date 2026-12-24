@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-kuYOZ1fp0DaDAXHQNAjPht3hvtzvXFCWQdV+mL9HrcI='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; frame-src https://open.spotify.com https://embed.music.apple.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-je2eK1UtadNUcF/7L23dBQ53j5f+UrKJOIJhgmFP2ks='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; frame-src https://open.spotify.com https://embed.music.apple.com">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNFQkMxN0IiLz4KICA8cGF0aCBkPSJtOSAxMyAyLjcgMi44IDUuNi02LjFNOSAyNWwyLjcgMi45IDUuNi02TTIyIDEzaDltLTkgMTJoOSIgc3Ryb2tlPSIjMjMxRjE4IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=">
-<title>FocusFlow V5.19 — Your productivity workspace</title>
+<title>FocusFlow V5.20 — Your productivity workspace</title>
 
 
 <meta name="description" content="A quieter place to plan your day, build habits, and find your focus.">
@@ -1451,6 +1451,99 @@ html[data-workspace-density=compact] .product-card,html[data-workspace-density=c
 .local-assistant ol:empty,.local-assistant p:empty{display:none}.local-assistant li{overflow-wrap:anywhere;margin-block:.35em}
 @media(max-width:600px){.local-assistant{grid-template-columns:minmax(0,1fr)}.a13-message,.a13-proposal{overflow-wrap:anywhere}}
 
+/* V5.20 • daily workspace */
+html.global-light {
+ --theme-bg:#f8f5ee;--theme-sidebar:#fdfbf6;--theme-card:#fffefb;--theme-input:#fff;
+ --theme-muted:#625e54;--theme-border:#e1dcd1;--p13-inset:#f7f4ec;
+ --b2-hero:#fffdf7;--b2-meter:#f8f3e8;--cal-cell-bg:#fffefb;--cal-muted-bg:#f6f3ed;
+}
+html.global-dark {
+ --theme-bg:#121311;--theme-card:#1c1d1a;--theme-sidebar:#171815;--theme-input:#161714;
+ --theme-muted:#bdbbae;--theme-border:#393a33;--b2-hero:#21211b;--b2-meter:#191a16;
+}
+.main h1,.main h2,.stat-value,.timer-display{font-variant-numeric:tabular-nums}
+.main h1{letter-spacing:-.042em;text-wrap:balance}
+.main h1:focus:not(:focus-visible){outline:none}
+.main .product-card,.main .card,.main .stat{border-radius:18px}
+.main .product-muted,.main .stat-small{line-height:1.55}
+.sidebar .nav button{font-weight:550;gap:12px}
+.sidebar .nav button:hover{background:var(--theme-hover);color:var(--theme-text)}
+.sidebar .nav button.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:750;box-shadow:inset 3px 0 var(--theme-accent)}
+.sidebar .nav button:focus-visible{outline-offset:-3px}
+.main .ff-daily-hero{
+ border-radius:22px;
+ background:radial-gradient(ellipse at 95% 0%,var(--accent-soft),transparent 63%),var(--b2-hero);
+ border-color:var(--b2-hero-edge);
+}
+#ffDailyTitle{font:normal clamp(1.8rem,3vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere;text-wrap:balance}
+#ffDayMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);align-items:start}
+.snapshot-item{display:grid;gap:5px;min-width:0}
+.snapshot-item small{font-size:.8rem;color:var(--theme-muted)}
+.snapshot-item strong{font-size:.9rem;color:var(--theme-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.snapshot-item progress{width:100%;height:6px;accent-color:var(--theme-accent);border:0;border-radius:6px;overflow:hidden;background:var(--theme-border)}
+.snapshot-item progress::-webkit-progress-bar{background:var(--theme-border)}
+.snapshot-item progress::-webkit-progress-value{background:var(--theme-accent);border-radius:6px}
+.ff-priority-entry{border-inline-start:3px solid var(--b2-hero-edge);padding-inline-start:12px}
+.ff-bar i{border-radius:6px 6px 2px 2px}
+.ff-bar.current span{font-weight:800;color:var(--accent-strong)}
+.ff-bar.current i{background:var(--theme-accent)}
+#pOnboarding .l15-intro-item{border-radius:14px;gap:8px}
+#pOnboarding .l15-intro-item:first-child{background:var(--accent-soft);border-color:var(--b2-hero-edge)}
+#pOnboarding .x-check-state{display:inline-block;margin-inline-start:6px}
+.ff-empty{padding:clamp(18px,3vw,36px);border:1px dashed var(--theme-border);border-radius:14px}
+.week-strip{display:flex;flex-wrap:wrap;align-items:center;gap:5px;grid-column:1/-1;flex-basis:100%;margin-top:8px}
+.week-strip span{display:grid;place-items:center;width:1.55rem;height:1.6rem;border-radius:7px;color:var(--theme-muted);background:var(--theme-bg);font-size:.76rem;font-weight:700}
+.week-strip span[data-state=Done]{background:var(--p13-button);color:var(--p13-on-button)}
+.week-strip span[data-state=Skipped]{text-decoration:line-through}
+.week-strip span[data-state=Scheduled]{border:1px solid var(--theme-border)}
+.week-strip span.current{outline:2px solid var(--theme-accent);outline-offset:1px}
+.week-strip small{margin-inline-start:5px;color:var(--theme-muted)}
+#eventScopeHint{padding:12px;background:var(--accent-soft);color:var(--accent-strong);border-radius:10px;margin:0}
+#v5Calendar .ff3-day-cell{font-variant-numeric:tabular-nums;border-radius:10px}
+#v5Calendar .ff3-day-cell:hover{border-color:var(--theme-accent)}
+#v5Calendar .ff3-day-cell[aria-selected=true],#v5Calendar .ff3-day-cell.selected{box-shadow:inset 0 0 0 2px var(--theme-accent)}
+#v5Calendar .ff3-date{font-weight:750}
+#v5TaskForm label,#eventForm label{line-height:1.5}
+#qTaskError:not(:empty),#eventError:not(:empty),#localStatus[data-state=error]{color:var(--danger);font-weight:650}
+#pomodoroRing{box-shadow:0 0 0 8px var(--p13-inset),0 0 0 9px var(--theme-border)}
+#pomodoroRing[data-running=true]{box-shadow:0 0 0 9px var(--accent-soft),0 0 45px #c9973724}
+#pomodoroTime{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#pomodoroStartBtn{min-width:min(10.5rem,100%);min-height:46px}
+#pomodoroStatus{color:var(--theme-muted)}
+#qFocusHistory .q-session-history{border-inline-start:3px solid var(--theme-accent);padding-inline-start:16px}
+#qFocusHistory .reviewed{border-inline-start-color:var(--positive)}
+#qFocusHistory .q-actions{justify-content:space-between}
+.local-only .a13-chat,.local-assistant [hidden]{display:none!important}
+.local-only .a13-layout{grid-template-columns:1fr}
+.local-assistant .q-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.local-assistant #localOutput:not(:empty){padding:16px 20px 16px 40px;background:var(--accent-soft);border-radius:14px;line-height:1.6}
+#localOutput li::marker{color:var(--accent-strong);font-weight:800}
+#localStatus[data-state=ready]{color:var(--positive)}
+@media(min-width:901px){
+ .local-only[style*="display: block"]{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:20px;align-items:start}
+ .local-only>.a13-head{grid-column:1/-1}
+ .local-only .a13-aside{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .sidebar>.nav{scroll-padding-inline:12px;scroll-snap-type:x proximity}
+ .sidebar .nav button{min-height:44px;scroll-snap-align:start;gap:6px}
+ .sidebar .nav button.active{box-shadow:inset 0 -3px var(--theme-accent)}
+ .main .ff-daily-hero{padding:18px;gap:16px}
+ .main .ff-day-meta .snapshot-item strong{font-size:.8rem}
+ .week-strip small{flex-basis:100%;margin:5px 0}
+ .local-assistant .add-btn{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav button,.main button,.ff3-day-cell,#pomodoroRing{transition:background-color .16s,border-color .16s,box-shadow .16s,transform .12s}
+ .main button:active:not(:disabled){transform:translateY(1px)}
+ #localOutput:not(:empty){animation:guidance-in .18s ease-out}
+ @keyframes guidance-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(min-width:951px){
+ .ff-daily-hero .ff-hero-meter{align-self:start;padding-block:32px}
+ .ff-daily-hero .ff-hero-ring{width:clamp(116px,10vw,150px)}
+}
+
 </style>
 </head>
 
@@ -1765,7 +1858,7 @@ html[data-workspace-density=compact] .product-card,html[data-workspace-density=c
  <section class="product-card"><div class="q-filters"><label>Search tasks<input id="qTaskQuery" type="search" placeholder="Title, description, or tag"></label><label>Priority<select id="qFilterPriority"><option value="all">All priorities</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></label><label>Tag<select id="qFilterTag"><option value="">All tags</option></select></label><label>Status<select id="qFilterState"><option value="all">Any status</option><option value="pending">Pending</option><option value="done">Completed</option></select></label><button class="v5-small-btn" id="qClearFilters" type="button">Clear filters</button></div><div class="q-filters s-task-extra-filters"><label>Prerequisite status<select id="sFilterReadiness"><option value="all">Any readiness</option><option value="ready">Ready to work</option><option value="waiting">Waiting for prerequisite</option></select></label><label>Scheduled from<input type="date" id="sFilterFrom"></label><label>Scheduled through<input type="date" id="sFilterTo"></label><label>Actual time<select id="sFilterActual"><option value="all">Any time tracking</option><option value="logged">Time logged</option><option value="missing">No actual time yet</option></select></label></div><p id="qTaskCount" class="product-muted" role="status"></p><div id="qTaskList"></div></section>
 </section>
 <section id="settingsPage" class="product-page" style="display:none">
- <div class="product-page-head"><div><h1>Settings</h1><p>Your preferences and your data, in one place.</p></div><span class="q-version">V5.19</span></div>
+ <div class="product-page-head"><div><h1>Settings</h1><p>Your preferences and your data, in one place.</p></div><span class="q-version">V5.20</span></div>
  <div class="q-settings-grid"><form id="qPreferencesForm" class="product-card q-form"><h2>Your workspace</h2><label>Your name (optional)<input id="qName" maxlength="80" autocomplete="given-name" placeholder="What should we call you?"></label><label>Daily focus goal (minutes)<input id="qFocusGoal" type="number" min="5" max="720" step="5" required></label><label>Weekly focus-day goal<input id="qWeekGoal" type="number" min="1" max="7" step="1" required></label><label>Appearance<select id="qTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="q-check-label"><input id="qReducedMotion" type="checkbox">Reduce interface motion</label><button class="add-btn" type="submit">Save preferences</button><p id="qPreferencesStatus" role="status" class="q-save-status"></p></form>
  <form id="qTimerSettings" class="product-card q-form"><h2>Timer configuration</h2><p class="product-muted">Applying durations pauses the timer and resets each mode. Export your data before changing an important session.</p><label>Focus (1–180 minutes)<input id="qStudyDuration" type="number" min="1" max="180" required></label><label>Short break (1–60 minutes)<input id="qShortDuration" type="number" min="1" max="60" required></label><label>Long break (1–90 minutes)<input id="qLongDuration" type="number" min="1" max="90" required></label><p class="product-muted">Use the bell beside the timer to turn the completion chime on or off. Timers recover across refresh. Each mode keeps its own paused countdown.</p><button class="add-btn" type="submit">Apply timer durations</button><p id="qTimerSettingsStatus" role="status" class="q-save-status"></p></form>
  <section class="product-card q-form"><h2>Reminders & notifications</h2><p class="product-muted">Reminders run while FocusFlow is open. Choose categories and local times below; individual habit times stay in each habit’s editor. Closed-page or phone push reminders are not provided.</p><label class="q-check-label"><input id="qReminders" type="checkbox">Enable in-app reminders</label><label class="q-check-label"><input id="qDesktopNotifications" type="checkbox">Also use permitted browser notifications</label><button id="qNotificationPermission" class="v5-small-btn" type="button">Enable browser notifications</button><p id="qNotificationStatus" class="product-muted" role="status"></p></section>
@@ -1830,7 +1923,7 @@ html[data-workspace-density=compact] .product-card,html[data-workspace-density=c
 
 
 
-<div class="modal" id="v5TaskModal" role="dialog" aria-modal="true" aria-labelledby="v5TaskTitle"><div class="modal-box"><h2 id="v5TaskTitle">Add task</h2><form id="v5TaskForm"><label>Task template<select id="qTemplate"></select></label><label>Title<input id="v5TaskName" maxlength="140" required></label><label>Description<textarea id="v5TaskDescription" rows="3"></textarea></label><label>Date · leave blank for Inbox<input id="v5TaskDate" type="date"></label><label>Due time<input id="v5TaskTime" type="time"></label><label>Estimated duration (minutes)<input id="ffDuration" type="number" min="5" max="720" step="5" value="30" required></label><label>Actual time spent (minutes, optional)<input id="sActualMinutes" type="number" min="0" max="43200" step="1"></label><details class="q-form-details"><summary>Subtasks</summary><p class="product-muted">Complete the steps before completing the parent task. Unchecking a step reopens its parent.</p><div id="sSubtaskEditor"></div><button type="button" class="v5-small-btn" id="sAddSubtask">Add subtask</button></details><label>Priority<select id="v5TaskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label><details class="q-form-details" id="qTaskAdvanced"><summary>Tags, prerequisites & repeating tasks</summary><label>Tags · separate with commas<input id="qTaskTags" maxlength="500" placeholder="work, project:biology"><small>Use the same project: tag to link tasks in the Projects view.</small></label><label>Prerequisite<select id="qTaskDependency"><option value="">No prerequisite</option></select></label><label>Repeat<select id="qTaskRepeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekdays">Monday to Friday</option><option value="weekly">Every week on this weekday</option><option value="interval">Every N days…</option><option value="monthly">Monthly on this date (last day in shorter months)</option></select></label><label id="repeatIntervalField" hidden>Days between repeats<input id="repeatInterval" type="number" min="1" max="365" step="1" value="2" disabled></label><small id="qTaskRepeatHint"></small><label>Repeat until (optional)<input id="qTaskEnd" type="date"></label><div id="qTaskSeriesActions" class="q-series-actions" hidden><button type="button" id="qSkipOccurrence" class="v5-small-btn">Skip this occurrence</button><button type="button" id="qStopSeries" class="v5-small-btn">Stop future repeats</button></div></details><p id="qTaskError" class="q-error" role="alert" tabindex="-1"></p><div class="modal-actions"><button type="button" class="cancel" data-ff-control="closeTask">Cancel</button><button type="submit" class="save">Save task</button></div></form></div></div>
+<div class="modal" id="v5TaskModal" role="dialog" aria-modal="true" aria-labelledby="v5TaskTitle"><div class="modal-box"><h2 id="v5TaskTitle">Add task</h2><form id="v5TaskForm"><label>Task template<select id="qTemplate"></select></label><label>Title<input id="v5TaskName" maxlength="140" required></label><label>Description<textarea id="v5TaskDescription" rows="3"></textarea></label><label>Date · leave blank for Inbox<input id="v5TaskDate" type="date"></label><label>Start time<input id="v5TaskTime" type="time"></label><label>Estimated duration (minutes)<input id="ffDuration" type="number" min="5" max="720" step="5" value="30" required></label><label>Actual time spent (minutes, optional)<input id="sActualMinutes" type="number" min="0" max="43200" step="1"></label><details class="q-form-details"><summary>Subtasks</summary><p class="product-muted">Complete the steps before completing the parent task. Unchecking a step reopens its parent.</p><div id="sSubtaskEditor"></div><button type="button" class="v5-small-btn" id="sAddSubtask">Add subtask</button></details><label>Priority<select id="v5TaskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label><details class="q-form-details" id="qTaskAdvanced"><summary>Tags, prerequisites & repeating tasks</summary><label>Tags · separate with commas<input id="qTaskTags" maxlength="500" placeholder="work, project:biology"><small>Use the same project: tag to link tasks in the Projects view.</small></label><label>Prerequisite<select id="qTaskDependency"><option value="">No prerequisite</option></select></label><label>Repeat<select id="qTaskRepeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekdays">Monday to Friday</option><option value="weekly">Every week on this weekday</option><option value="interval">Every N days…</option><option value="monthly">Monthly on this date (last day in shorter months)</option></select></label><label id="repeatIntervalField" hidden>Days between repeats<input id="repeatInterval" type="number" min="1" max="365" step="1" value="2" disabled></label><small id="qTaskRepeatHint"></small><label>Repeat until (optional)<input id="qTaskEnd" type="date"></label><div id="qTaskSeriesActions" class="q-series-actions" hidden><button type="button" id="qSkipOccurrence" class="v5-small-btn">Skip this occurrence</button><button type="button" id="qStopSeries" class="v5-small-btn">Stop future repeats</button></div></details><p id="qTaskError" class="q-error" role="alert" tabindex="-1"></p><div class="modal-actions"><button type="button" class="cancel" data-ff-control="closeTask">Cancel</button><button type="submit" class="save">Save task</button></div></form></div></div>
 
 
 
@@ -1856,7 +1949,7 @@ html[data-workspace-density=compact] .product-card,html[data-workspace-density=c
 <script>
 if (window.self !== window.top) { document.documentElement.hidden = true; throw Error('Open the demo in its own tab.'); }
 /* FocusFlow 5.0.6: safe local persistence and validation. No external runtime. */
-const FF = window.FF = {version:'5.19',ready:false};
+const FF = window.FF = {version:'5.20',ready:false};
 /* Targeted local writes, validation and restore/deletion generation guards. */
 const FFStorage = (()=>{
  'use strict';
@@ -2964,6 +3057,8 @@ FF.saveTask=event=>{
  try{
   const read=id=>document.getElementById(id).value;
   FF.readSubtaskEditor();const fields={title:read('v5TaskName').trim(),description:read('v5TaskDescription').trim(),date:read('v5TaskDate'),time:read('v5TaskTime'),duration:Number(read('ffDuration')),priority:read('v5TaskPriority'),tags:[...new Set(read('qTaskTags').split(',').map(s=>s.trim()).filter(Boolean))],dependsOn:read('qTaskDependency'),actualMinutes:read('sActualMinutes')===''?null:Number(read('sActualMinutes')),subtasks:FF.clone(FF.editSubtasks||[]),reminderLeadMinutes:read('p14TaskReminder')===''?null:Number(read('p14TaskReminder'))};Object.assign(fields,FF.student.readTaskFields(fields));
+  if(!fields.title){document.getElementById('v5TaskName').focus();throw Error('Enter a task title before saving.')}
+  if(fields.time&&!fields.date){document.getElementById('v5TaskDate').focus();throw Error('Choose a date for this start time or clear the time to save in Inbox.')}
   if(!FF.valid.task({...fields,id:v5EditingTask||'new',done:false}))throw Error('Use a title, a valid date (or leave it blank for Inbox), a duration from 5 to 720 minutes, and up to 12 tags of 40 characters.');
   const next=FF.clone(FF.json('focusflowV5Tasks',v5Tasks)),series=FF.json('focusflowTaskSeries',FF.series).map(s=>({...s,skipped:{...s.skipped}}));
   const existing=next.find(t=>t.id===v5EditingTask);if(v5EditingTask&&!existing)throw Error('This task changed in another tab. Close the editor and search for it again.');
@@ -3091,7 +3186,24 @@ function moveV5Habit(i,delta){const j=i+delta;if(j<0||j>=habits.length)return;co
 function deleteV5Habit(i){const h=habits[i];if(!h)return;FF.confirm('Delete this habit?','Its completion history, skip days and journal will also be removed. Export a backup first if you want to keep them.',()=>FF.attempt(()=>{const next=FF.json('focusflowHabits',habits).filter(x=>x.id!==h.id);FFStorage.commit({focusflowHabits:JSON.stringify(next)});habits=next;if(FF.habitId===h.id)FF.habitId=null;FF.refresh(['habits'])}))}
 FF.openHabit=id=>{const already=FF.page==='habits';FF.habitId=id;FF.habitDay=v5Today();FF.heatmapFocus=v5Today();showPage('habits');if(already)FF.renderHabitDetail();FF.flushRender?.();document.getElementById('qHabitDetailTitle')?.focus()};
 FF.renderAllHabits=()=>{
- const box=document.getElementById('qAllHabits');if(!box)return;FF.renderHabitFilterOptions?.();box.replaceChildren();const matches=habits.filter(FF.habitMatches);for(const h of matches.slice(0,FF.habitLimit)){const row=v5Cell('div','q-habit-summary'),b=ffButton(h.name,()=>FF.openHabit(h.id));b.classList.add('q-text-button');b.dataset.ffFocusKey='habit-detail:'+h.id;row.append(b,v5Cell('small','',h.category+' · '+(h.schedule==='daily'?'Daily':h.schedule==='weekly'?(h.weeklyGoal||3)+' days per week':h.weekdays.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', '))+(FF.habitPaused(h,v5Today())?' · Paused':h.skipped?.[v5Today()]?' · Skipped today':'')));const rate=FF.habitProgress(h,FF.shift(v5Today(),-29),v5Today()).rate;row.append(v5Cell('span','p-consistency',rate===null?'No closed period yet':rate+'% consistency'));box.append(row)}if(matches.length>FF.habitLimit)box.append(ffButton('Show more habits ('+Math.min(matches.length,FF.habitLimit)+' of '+matches.length+' shown)',()=>{FF.habitLimit+=50;FF.renderAllHabits()}));if(!matches.length){
+ const box=document.getElementById('qAllHabits');if(!box)return;FF.renderHabitFilterOptions?.();box.replaceChildren();const matches=habits.filter(FF.habitMatches);for(const h of matches.slice(0,FF.habitLimit)){const row=v5Cell('div','q-habit-summary'),b=ffButton(h.name,()=>FF.openHabit(h.id));b.classList.add('q-text-button');b.dataset.ffFocusKey='habit-detail:'+h.id;row.append(b,v5Cell('small','',h.category+' · '+(h.schedule==='daily'?'Daily':h.schedule==='weekly'?(h.weeklyGoal||3)+' days per week':h.weekdays.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', '))+(FF.habitPaused(h,v5Today())?' · Paused':h.skipped?.[v5Today()]?' · Skipped today':'')));const rate=FF.habitProgress(h,FF.shift(v5Today(),-29),v5Today()).rate;row.append(v5Cell('span','p-consistency',rate===null?'No closed period yet':rate+'% consistency'));const today=v5Today(),week=FF.habitWeek(h,today);
+  const strip=v5Cell('div','week-strip');
+  let checked=0;
+  for(const date of FF.days(week.start,week.end)){
+   const done=!!h.history?.[date],state=done?'Done':h.skipped?.[date]?'Skipped':v5Scheduled(h,date)?(date<today?'Missed':'Scheduled'):'Rest';
+   if(done)checked++;
+   const cell=v5Cell('span','',v5Parse(date).toLocaleDateString(undefined,{weekday:'narrow'}));
+   cell.dataset.state=state;
+   cell.title=date+' · '+state;
+   cell.setAttribute('aria-hidden','true');
+   if(date===today)cell.classList.add('current');
+   strip.append(cell);
+  }
+  const weekly=FF.rule(h,today).schedule==='weekly';
+  const summary=weekly ? week.done+' of '+week.target+' this week' : checked+' check-in'+(checked===1?'':'s')+' this week';
+  strip.append(v5Cell('small','',summary));
+  row.append(strip);
+  box.append(row)}if(matches.length>FF.habitLimit)box.append(ffButton('Show more habits ('+Math.min(matches.length,FF.habitLimit)+' of '+matches.length+' shown)',()=>{FF.habitLimit+=50;FF.renderAllHabits()}));if(!matches.length){
   const empty=v5Cell('div','ff-empty');
   empty.append(v5Cell('strong','',habits.length?'No habits match these filters.':'Start with one small habit.'));
   empty.append(habits.length?ffButton('Reset habit filters',()=>document.getElementById('sClearHabits').click()):ffButton('Create a habit',()=>openModal()));
@@ -3154,7 +3266,7 @@ FF.bootTimer=()=>{
  function counters(){pomFocusedSeconds=Number(FFStorage.getItem('pomFocusedSeconds'))||0;pomSessions=Number(FFStorage.getItem('pomSessions'))||0;focusSessions=Number(FFStorage.getItem('focusSessions'))||0}
 
  function armExpiry(){clearTimeout(expiryTimeout);expiryTimeout=null;if(state.running&&!remote)expiryTimeout=setTimeout(()=>{expiryTimeout=null;reconcile()},Math.max(0,state.deadline-Date.now()))}
- function sync(){pomMode=state.mode;pomDuration=active().duration;pomRemaining=Math.max(0,Math.ceil((remote&&state.running?Math.max(0,state.deadline-Date.now()):active().remainingMs)/1000));pomRunning=state.running&&!remote;document.querySelectorAll('.pom-mode').forEach(b=>b.classList.toggle('active',b.dataset.ffMode===pomMode));document.getElementById('pomodoroLabel').textContent=pomMode==='study'?'FOCUS SESSION':pomMode==='short'?'SHORT BREAK':'LONG BREAK';updatePomodoroDisplay();updatePomodoroStats();const note=document.getElementById('qFocusNotes');if(note&&document.activeElement!==note)note.value=state.modes.study.notes;const count=document.getElementById('qDistractionCount');if(count)count.textContent=state.modes.study.distractions.length+' distractions recorded';const context=document.getElementById('qSessionContext');if(context)context.hidden=pomMode!=='study';if(remote)document.getElementById('pomodoroStatus').textContent='Running in another tab. Use Start to take over.'}
+ function sync(){pomMode=state.mode;pomDuration=active().duration;pomRemaining=Math.max(0,Math.ceil((remote&&state.running?Math.max(0,state.deadline-Date.now()):active().remainingMs)/1000));pomRunning=state.running&&!remote;document.querySelectorAll('.pom-mode').forEach(b=>b.classList.toggle('active',b.dataset.ffMode===pomMode));document.getElementById('pomodoroLabel').textContent=pomMode==='study'?'FOCUS SESSION':pomMode==='short'?'SHORT BREAK':'LONG BREAK';updatePomodoroDisplay();updatePomodoroStats();const note=document.getElementById('qFocusNotes');if(note&&document.activeElement!==note)note.value=state.modes.study.notes;const count=document.getElementById('qDistractionCount');if(count)count.textContent=state.modes.study.distractions.length+' distractions recorded';const context=document.getElementById('qSessionContext');if(context)context.hidden=pomMode!=='study';if(remote){document.getElementById('pomodoroStatus').textContent='Running in another tab.';document.getElementById('pomodoroStartBtn').textContent='Take over timer'}}
  function persist(extra={}){if(!ownership())return false;if(!state.running){state.owner=instance;state.tabId=tab}state.savedAt=Date.now();lastCheckpoint=Date.now();if(state.running&&!remote)state.leaseExpires=Date.now()+20000;try{
   let merged;
   if(pendingCompleted.size){
@@ -3289,6 +3401,14 @@ FF.bootTimer=()=>{
  };
  E.open=(original,day=v5Selected,whole=false)=>{
   const expected=original?FF.clone(original):null,scope=$('eventScope'),form=$('eventForm'),error=$('eventError');
+  const updateRepeat=()=>{
+   const one=single(), repeat=field('eventRepeat');
+   $('eventEnd').disabled=one||repeat==='none';
+   $('eventScopeHint').textContent=one?'Only this date changes. The rest of the series stays as scheduled.':
+    repeat==='none'?'One event on the selected date.':
+    'Repeats '+repeat+' from '+field('eventDate')+(field('eventEnd')?' through '+field('eventEnd'):' with no end date')+'.'+(expected?' Changes apply to the series.':'');
+  };
+  for(const id of ['eventRepeat','eventDate','eventEnd'])$(id).onchange=updateRepeat;
   const single=()=>!!expected&&expected.repeat!=='none'&&scope.value==='single';
   const field=id=>$(id).value,slot=()=>({title:field('eventName').trim(),time:$('eventAllDay').checked?'':field('eventTime'),duration:$('eventAllDay').checked?0:Number(field('eventDuration'))});
   const syncTime=()=>{const all=$('eventAllDay').checked;for(const id of ['eventTime','eventDuration']){$(id).disabled=all;$(id).required=!all}};
@@ -3297,6 +3417,7 @@ FF.bootTimer=()=>{
    $('eventName').value=s.title;$('eventAllDay').checked=!s.time;$('eventTime').value=s.time||'09:00';$('eventDuration').value=s.duration||30;syncTime();
    $('eventDate').value=one?day:(expected?.start||day);$('eventRepeat').value=expected?.repeat||'none';$('eventEnd').value=expected?.end||'';$('eventLead').value=expected?.lead??'';
    for(const id of ['eventDate','eventRepeat','eventEnd','eventLead'])$(id).disabled=one;
+   updateRepeat();
    $('eventDelete').hidden=!expected;$('eventDelete').textContent=one?'Skip this occurrence':expected?.repeat!=='none'?'Delete series':'Delete event';error.textContent='';
   };
   scope.parentElement.hidden=!expected||expected.repeat==='none';scope.value=!whole&&expected?.repeat!=='none'?'single':'series';scope.onchange=fill;$('eventAllDay').onchange=syncTime;
@@ -3310,6 +3431,7 @@ FF.bootTimer=()=>{
    try{
     const one=single(),s=slot();if(!s.title)throw Error('Enter an event title.');
     const next=one?{...expected,exceptions:{...expected.exceptions,[day]:s}}:{id:expected?.id||FF.id('event'),...s,start:field('eventDate'),repeat:field('eventRepeat'),end:field('eventRepeat')==='none'?'':field('eventEnd'),exceptions:expected?.exceptions||{},lead:field('eventLead')===''?null:Number(field('eventLead'))};
+    if(!one&&next.end&&next.end<next.start){$('eventEnd').focus();throw Error('Repeat end must be on or after the first event.')}
     FF.validEntry(key,JSON.stringify([next]));if(s.time)FF.student.localStamp(one?day:next.start,s.time);
     const first=one?day:next.repeat!=='none'&&next.start<v5Today()?v5Today():next.start,conflict=E.conflict(next,first,one);
     if(conflict)FF.confirm('Keep overlapping event?',conflict+' overlaps this time. Confirm to keep both.',()=>commit(next));else commit(next);
@@ -3320,7 +3442,7 @@ FF.bootTimer=()=>{
  E.setup=()=>{
   const section=v5Cell('section','card b19-agenda');section.innerHTML='<h3 id="eventAgendaTitle">Events</h3><button class="v5-small-btn" id="eventNew" type="button">Add event</button><label class="q-field">Filter this day’s events<input type="search" id="eventFilter"></label><ul class="b19-list" id="eventList"></ul>';
   (document.querySelector('.ff3-inspector')||$('calendarPage')).append(section);$('eventFilter').oninput=()=>E.agenda(v5Selected);E.agenda(v5Selected);
-  FF.student.modal('eventModal','Calendar event','<form id="eventForm"><label class="q-field">Edit scope<select id="eventScope"><option value="single">This occurrence</option><option value="series">Entire event</option></select></label><label class="q-field">Event title<input required maxlength="300" id="eventName"></label><label class="q-field">Start date<input type="date" id="eventDate" required></label><label><input type="checkbox" id="eventAllDay"> All day</label><div class="q-filters"><label>Start time<input type="time" id="eventTime"></label><label>Minutes<input type="number" min="1" max="1440" id="eventDuration"></label></div><label class="q-field">Repeat<select id="eventRepeat"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label class="q-field">Repeat until (optional)<input type="date" id="eventEnd"></label><label class="q-field">Reminder in minutes before start (optional)<input type="number" min="0" max="1440" id="eventLead"></label><p class="product-muted">Enable event reminders in Settings. FocusFlow must be open. Conflict checks cover the next 90 days of a series.</p><p id="eventError" role="alert"></p><div class="modal-actions"><button type="button" id="eventDelete">Delete event</button><button type="button" class="cancel" id="eventClose">Cancel</button><button type="submit" class="save">Save event</button></div></form>');
+  FF.student.modal('eventModal','Calendar event','<form id="eventForm"><p id="eventScopeHint" role="status" class="product-muted"></p><label class="q-field">Edit scope<select id="eventScope"><option value="single">This occurrence</option><option value="series">Entire event</option></select></label><label class="q-field">Event title<input required maxlength="300" id="eventName"></label><label class="q-field">Start date<input type="date" id="eventDate" required></label><label><input type="checkbox" id="eventAllDay"> All day</label><div class="q-filters"><label>Start time<input type="time" id="eventTime"></label><label>Minutes<input type="number" min="1" max="1440" id="eventDuration"></label></div><label class="q-field">Repeat<select id="eventRepeat"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label class="q-field">Repeat until (optional)<input type="date" id="eventEnd"></label><label class="q-field">Reminder in minutes before start (optional)<input type="number" min="0" max="1440" id="eventLead"></label><p class="product-muted">Enable event reminders in Settings. FocusFlow must be open. Conflict checks cover the next 90 days of a series.</p><p id="eventError" role="alert"></p><div class="modal-actions"><button type="button" id="eventDelete">Delete event</button><button type="button" class="cancel" id="eventClose">Cancel</button><button type="submit" class="save">Save event</button></div></form>');
   $('eventClose').onclick=()=>FF.closeDialog('eventModal');
  };
 })();
@@ -3438,7 +3560,7 @@ function updatePomodoroDisplay() {
     if (status) {
         status.textContent = pomRunning
             ? (pomMode === "study" ? "You're in the zone. Keep going!" : "Take a breath. You've earned it.")
-            : (pomRemaining === 0 ? "Session complete" : "Ready when you are");
+            : (pomRemaining === 0 ? "Session complete" : pomRemaining < pomDuration ? "Paused · time remaining" : "Ready when you are");
     }
 
     if (ring) {
@@ -3448,7 +3570,11 @@ function updatePomodoroDisplay() {
 
     updateTimerDisplay();FF.timerUI?.sync();ffDashboardTimerLabel();FF.renderTimerContext?.();
     const startButton = document.getElementById("pomodoroStartBtn");
-    if (startButton) startButton.textContent = pomRunning ? "Pause timer" : "Start timer";
+    if (startButton) {
+        const next = pomRunning ? "Pause timer" : pomRemaining === 0 ? "Start next session" : pomRemaining < pomDuration ? "Resume timer" : "Start timer";
+        if (startButton.textContent !== next) startButton.textContent = next;
+        ring.dataset.running = String(pomRunning);
+    }
 }
 
 
@@ -3816,7 +3942,8 @@ function ffOverview(){
  const box=document.getElementById('ffOverview');if(!box)return;box.replaceChildren();const h=v5Cell('div','ff-head');h.append(v5Cell('h2','','Your week, at a glance'),ffButton('+ Plan a task',()=>{v5Selected=v5Today();openTaskEditor()}));box.append(h);
  const start=v5Parse(v5Today());start.setDate(start.getDate()-6);const dates=ffDates(start,7),tasks=dates.flatMap(FF.tasksOn);const minutes=dates.map(d=>(FF.index().focusMinutes.get(d)||0));let due=0,done=0;habits.forEach(h=>{const p=FF.habitProgress(h,dates[0],dates.at(-1));due+=p.due;done+=p.done});const rate=due?Math.round(done/due*100):0;
  const m=v5Cell('div','ff-metrics');m.append(ffMetric('Focus time',(minutes.reduce((a,b)=>a+b,0)/60).toFixed(1)+'h','Completed sessions · last 7 days'),ffMetric('Tasks complete',tasks.filter(t=>t.done).length+'/'+tasks.length,'Tasks scheduled in last 7 days'),ffMetric('Habit consistency',rate+'%',done+' of '+due+' scheduled check-ins'),ffMetric('Active days',dates.filter((d,i)=>minutes[i]>0||habits.some(h=>h.history[d])||tasks.some(t=>t.date===d&&t.done)).length+'/7','Habits, tasks or focus recorded'));box.append(m);
- const two=v5Cell('div','ff-two'),trend=v5Cell('div');trend.append(v5Cell('h3','','Daily focus minutes'));const bars=v5Cell('div','ff-bars'),max=Math.max(30,...minutes);dates.forEach((d,i)=>{const bar=v5Cell('div','ff-bar');bar.append(v5Cell('span','',minutes[i]+'m'));const col=v5Cell('i');col.style.height=(minutes[i]/max*120)+'px';bar.append(col,v5Cell('span','',v5Parse(d).toLocaleDateString(undefined,{weekday:'short'})));bars.append(bar)});trend.append(bars);const aside=v5Cell('div');aside.append(v5Cell('h3','','Habit balance'));const ring=v5Cell('div','ff-ring');ring.style.setProperty('--fill',rate+'%');ring.append(v5Cell('b','',rate+'%'));aside.append(ring);two.append(trend,aside);box.append(two);
+ const two=v5Cell('div','ff-two'),trend=v5Cell('div');trend.append(v5Cell('h3','','Daily focus minutes'));const bars=v5Cell('div','ff-bars'),max=Math.max(30,...minutes);dates.forEach((d,i)=>{const bar=v5Cell('div','ff-bar');bar.append(v5Cell('span','',minutes[i]+'m'));if(d===v5Today())bar.classList.add('current');
+ const col=v5Cell('i');col.style.height=(minutes[i]/max*120)+'px';bar.append(col,v5Cell('span','',v5Parse(d).toLocaleDateString(undefined,{weekday:'short'})));bars.append(bar)});trend.append(bars);const aside=v5Cell('div');aside.append(v5Cell('h3','','Habit balance'));const ring=v5Cell('div','ff-ring');ring.style.setProperty('--fill',rate+'%');ring.append(v5Cell('b','',rate+'%'));aside.append(ring);two.append(trend,aside);box.append(two);
  const overdue=v5Tasks.filter(t=>!t.done&&t.date&&t.date<v5Today());const insight=v5Cell('div','ff-insight',overdue.length?overdue.length+' overdue tasks. Review one and choose a realistic new date.':'No overdue tasks. Leave room in your plan for breaks.');if(overdue.length)insight.append(ffButton('Review oldest',()=>openTaskEditor(overdue.sort((a,b)=>a.date.localeCompare(b.date))[0].id)));box.append(insight);
  const upcoming=v5Tasks.filter(t=>!t.done&&t.date>=v5Today()).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99'))).slice(0,3);upcoming.forEach(t=>box.append(ffButton(t.date+' · '+(t.time||'Any time')+' · '+t.title,()=>openTaskEditor(t.id))));
 FF.experience?.renderWeek(box);
@@ -3933,11 +4060,31 @@ function ffBatch2Refresh() {
  const today=v5Today(),scheduled=habits.filter(h=>FF.isHabitDue(h,today)),tasks=FF.tasksOn(today),pending=tasks.filter(t=>!t.done);
  const completedMinutes=v5FocusLog.filter(s=>s.date===today).reduce((n,s)=>n+s.minutes,0);
  const meta=document.getElementById('ffDayMeta');
- const metaHtml='<span>'+ffIcon('habits')+'<b>'+scheduled.length+'</b> habits planned</span><span>'+ffIcon('calendar')+'<b>'+tasks.length+'</b> tasks</span><span>'+ffIcon('timer')+'<b>'+completedMinutes+'</b> min focused</span>';if(meta.dataset.signature!==metaHtml){meta.innerHTML=metaHtml;meta.dataset.signature=metaHtml}
+ const metrics=[
+  ['Tasks',tasks.filter(t=>t.done).length,tasks.length],
+  ['Habits',scheduled.filter(h=>h.history?.[today]).length,scheduled.length],
+  ['Focus',Math.round(completedMinutes),FF.preferences?.focusGoal||60]
+ ];
+ const signature=JSON.stringify(metrics);
+ if(meta.dataset.signature!==signature){
+  meta.dataset.signature=signature;
+  meta.replaceChildren();
+  for(const [label,value,total] of metrics){
+   const item=v5Cell('div','snapshot-item');
+   item.append(v5Cell('small','',label),v5Cell('strong','',total?value+' / '+total+(label==='Focus'?' min':''):'None due'));
+   if(total){
+    const meter=v5Cell('progress');
+    meter.max=total;meter.value=Math.min(total,value);
+    meter.setAttribute('aria-label',label+' today');
+    item.append(meter);
+   }
+   meta.append(item);
+  }
+ }
  document.getElementById('ffMeterCaption').textContent=Number(document.getElementById('ffDailyPercent').textContent.replace('%',''))===100?'A little progress, well earned.':'One small step at a time.';
  if(!pending.length&&!(scheduled.length+tasks.length&&scheduled.filter(h=>h.done).length+tasks.filter(t=>t.done).length===scheduled.length+tasks.length)){
-  document.getElementById('ffDailyTitle').textContent='Less noise. More progress.';
-  document.getElementById('ffDailyDescription').textContent='A little intention goes a long way. Make space for your next focused session.';
+  document.getElementById('ffDailyTitle').textContent='What will you work on?';
+  document.getElementById('ffDailyDescription').textContent='Add a task for today or start a focus session.';
  }
  document.querySelectorAll('.nav button').forEach(b=>{const count=b.dataset.page==='habits'?scheduled.filter(h=>!h.done).length:b.dataset.page==='calendar'?pending.length:0;let badge=b.querySelector('.ff-nav-count');if(count){if(!badge){badge=document.createElement('span');badge.className='ff-nav-count';badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=count;b.title=ffNavItems[b.dataset.page][1]+' · '+count+' remaining today'}else{badge?.remove();b.title=ffNavItems[b.dataset.page][1]}});
  ffBatch2TimerStatus();
@@ -4326,7 +4473,7 @@ syncSoundControls();updatePomodoroDisplay();
   const settings=$('stSettings'),label=el('label','','Workspace mode'),select=el('select');select.id='xWorkspaceMode';for(const [value,title]of [['personal','Personal'],['professional','Professional'],['student','Student']])select.append(new Option(title,value));label.append(select);settings.querySelector('h2').textContent='Workspace and Student tools';settings.querySelector('h2').after(label);select.onchange=()=>{if(!E.setMode(select.value))select.value=E.mode()};settings.append(el('p','product-muted','Modes tailor planning suggestions. The existing Student toggle remains available; turning tools off keeps every subject and study record.'));
   const intent=el('label','','Daily intention (optional)'),intentInput=el('input');intentInput.id='xDailyIntent';intentInput.maxLength=140;intentInput.value=FF.preferences.dailyIntent||'';intent.append(intentInput);$('qFocusGoal').closest('label').before(intent);const shortcutLabel=el('label','q-check-label'),sc=el('input');sc.id='xShortcuts';sc.type='checkbox';sc.checked=FF.preferences.shortcuts!==false;shortcutLabel.append(sc,el('span','','Enable letter shortcuts (Q, N, ?, G then a page key)'));$('qReducedMotion').closest('label').after(shortcutLabel);
   const help=$('pHelpSettings');help.querySelector('h2').tabIndex=-1;help.append(button('Resume quick setup',()=>E.openSetup()),button('Restart setup guide',()=>E.openSetup(true)),button('Share feedback or report a bug',()=>E.openFeedback()));
-  for(const key of ['tasks','habits','calendar','pomodoro','progress','study','reminders','recovery','shortcuts']){const details=el('details','x-faq');details.append(el('summary','',E.help[key][0]),el('p','product-muted',E.help[key][1]));help.append(details)}const about=el('details','x-faq');about.id='xAbout';about.append(el('summary','','About FocusFlow'),el('p','product-muted','FocusFlow V5.19 is a standalone productivity workspace for tasks, habits, focus and optional study planning. Records and plain JSON backups stay under your control in this browser. No account, cloud sync, AI service, telemetry or closed-page push service is included. Export verified backups regularly.'));help.append(about);
+  for(const key of ['tasks','habits','calendar','pomodoro','progress','study','reminders','recovery','shortcuts']){const details=el('details','x-faq');details.append(el('summary','',E.help[key][0]),el('p','product-muted',E.help[key][1]));help.append(details)}const about=el('details','x-faq');about.id='xAbout';about.append(el('summary','','About FocusFlow'),el('p','product-muted','FocusFlow V5.20 is a standalone productivity workspace for tasks, habits, focus and optional study planning. Records and plain JSON backups stay under your control in this browser. No account, cloud sync, AI service, telemetry or closed-page push service is included. Export verified backups regularly.'));help.append(about);
   modal('xFeedbackModal','xFeedbackHeading','<h2 id="xFeedbackHeading">Help improve FocusFlow</h2><p class="product-muted">Describe a suggestion or problem voluntarily. Nothing is sent automatically. Download a report, review it and share it yourself through a channel you choose. Do not include passwords or private information.</p><form id="xFeedbackForm"><label>Report type<select id="xFeedbackKind"><option value="feedback">Feedback or suggestion</option><option value="bug">Bug report</option></select></label><label>Short summary<input id="xFeedbackSummary" maxlength="180" required></label><label>Description<textarea id="xFeedbackDetails" rows="3" maxlength="4000" required></textarea></label><div id="xBugFields" hidden><label>Steps to reproduce<textarea id="xFeedbackSteps" rows="3" maxlength="4000"></textarea></label><label>Expected behavior<textarea id="xFeedbackExpected" rows="2" maxlength="2000"></textarea></label><label>Actual behavior<textarea id="xFeedbackActual" rows="2" maxlength="2000"></textarea></label></div><label class="q-check-label"><input id="xFeedbackEnvironment" type="checkbox">Include browser, viewport, theme and selected modes</label><p class="product-muted">Tasks, habits, notes, timer history and stored backups are never attached automatically.</p><p id="xFeedbackError" class="q-error" role="alert"></p><div class="q-actions"><button type="button" id="xFeedbackSave" class="v5-small-btn">Save draft on this device</button><button type="submit" class="v5-small-btn">Preview report</button></div><label>Exact report contents<textarea id="xFeedbackPreview" rows="6" readonly></textarea></label><div class="modal-actions"><button type="button" class="cancel" id="xFeedbackClose">Close</button><button type="button" class="save" id="xFeedbackDownload" disabled>Download report</button></div></form>');$('xFeedbackClose').onclick=()=>FF.closeDialog('xFeedbackModal');$('xFeedbackKind').onchange=E.feedbackKind;$('xFeedbackForm').addEventListener('input',E.feedbackInvalidated);$('xFeedbackForm').onsubmit=e=>{e.preventDefault();E.previewFeedback()};$('xFeedbackSave').onclick=E.saveFeedback;$('xFeedbackDownload').onclick=()=>{if(!E.feedbackReport)return;FF.download(E.feedbackReport,'FocusFlow-'+E.feedbackReport.kind+'-'+new Date().toISOString().replaceAll(':','-')+'.json');FF.toast('Report download requested. Review the saved file before sharing it. Nothing was sent.')};
   $('qCommandInput').maxLength=500;$('qCommandInput').placeholder='Tasks, subjects, notes, sessions or actions…';$('qCommandInput').previousElementSibling.textContent='Search your workspace or run an action';
   const more=button('Show more search results',()=>{E.searchLimit+=50;FF.renderCommands();$('qCommandResults').querySelectorAll('button')[E.searchLimit-50]?.focus()});more.id='xMoreSearch';more.hidden=true;$('qCommandResults').after(more);E.applyLayout();E.renderMode();
@@ -4423,6 +4570,7 @@ syncSoundControls();updatePomodoroDisplay();
  const byId = id => document.getElementById(id);
  const minutes = time => Number(time.slice(0,2))*60 + Number(time.slice(3));
  const clock = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+ const timed = topic => ['day','space','focus','study'].includes(topic);
  const topics = [
   ['day','Plan today'], ['priority','Priorities and overdue work'], ['goal','Break down a goal'],
   ['study','Plan a study block'], ['focus','Choose a focus session'], ['habit','Build a habit routine'],
@@ -4459,8 +4607,11 @@ syncSoundControls();updatePomodoroDisplay();
  }
  local.advice = ({topic, goal, start, end, read}) => {
   const day=v5Today();
-  if (!start || !end || !FF.valid.time(start) || !FF.valid.time(end) || start>=end) throw Error('Choose a same-day window with an end after its start.');
-  if (FF.student.clockWindowChanged(day,start,end)) throw Error('Choose a window on one side of the clock change.');
+  goal=(goal||'').trim();
+  if (timed(topic)) {
+   if (!start || !end || !FF.valid.time(start) || !FF.valid.time(end) || start>=end) throw Error('Choose a same-day window with an end after its start.');
+   if (FF.student.clockWindowChanged(day,start,end)) throw Error('Choose a window on one side of the clock change.');
+  }
   const result=[];
   if(topic==='goal'){
    if(!goal.trim()) throw Error('Enter a goal above, such as “Prepare my biology presentation”.');
@@ -4491,8 +4642,11 @@ syncSoundControls();updatePomodoroDisplay();
   if(topic==='priority'){
    if(!read)return ['Enable local records to rank your open tasks. The order uses Top 3, priority, then the earliest deadline or scheduled date.'];
    const overdue=v5Tasks.filter(t=>!t.done && ((t.dueDate&&t.dueDate<day)||(t.date&&t.date<day)));
+   const blocked=tasks.find(t=>FF.isBlocked(t));
+   const blocker=blocked && v5Tasks.find(t=>t.id===blocked.dependsOn);
    return ['Ready tasks, in Top 3 and priority order: '+(ready.slice(0,4).map(t=>t.title).join(' · ')||'none')+'.',
     overdue.length+' past-due or previously scheduled tasks'+(overdue.length?': '+overdue.slice(0,4).map(t=>t.title).join(' · '):'')+'.',
+    ...(blocker?['Finish “'+blocker.title+'” to unblock “'+blocked.title+'”.']:[]),
     'Open Tasks to reschedule a missed date or review blocked prerequisites.'];
   }
   const {slots,conflicts}=schedule(day,read,start,end);
@@ -4504,7 +4658,7 @@ syncSoundControls();updatePomodoroDisplay();
    if(read)result.push(conflicts.length?'Overlapping commitments include '+conflicts.join('; ')+'.':'No timed overlaps in this window.');
    return result;
   }
-  if(topic==='day' && read){
+  if(topic==='day' && read && !goal){
    const plan=FF.scheduleSuggestions({day,start,end,buffer:5,includeOverdue:true});
    for(const b of plan.planned.slice(0,6))result.push(clock(b.start)+'–'+clock(b.end)+' · '+b.title);
    if(plan.planned.length>6)result.push((plan.planned.length-6)+' further blocks are available in the Tasks planner.');
@@ -4513,34 +4667,65 @@ syncSoundControls();updatePomodoroDisplay();
    return result;
   }
   const preferred=read?Math.round(FF.timer.state.modes.study.duration/60):25;
+  if(!slots.length && !free)return [...result,'No free time remains here. Try a later window or check your commitments in Planner.'];
   const slot=slots.find(([a,b])=>b-a>=Math.min(preferred,25))||slots.find(([a,b])=>b-a>=5);
   if(!slot)return [...result,'No five-minute block remains in this window. Choose a later window or leave the work for tomorrow.'];
   const duration=Math.min(preferred,slot[1]-slot[0]);
-  const subject=read && topic==='study'?FF.student.subjects.find(s=>!s.archived)?.name:'';
-  const label=goal.trim()|| (topic==='study'?subject||'one revision topic':ready.find(t=>!t.time)?.title||'one small next step');
+  const studyTasks=read && topic==='study' ? ready.filter(t=>t.subjectId && !t.time) : [];
+  const subject=read && topic==='study' ? FF.student.subjects.find(s=>!s.archived)?.name : '';
+  const label=goal.trim()|| (topic==='study'?studyTasks[0]?.title||subject||'one revision topic':ready.find(t=>!t.time)?.title||'one small next step');
   result.push(clock(slot[0])+'–'+clock(slot[0]+duration)+' · '+label+' ('+duration+' min).');
-  if(topic==='study')result.push('Recall the topic without notes, check what you missed, then write one practice question for your next revision.');
+  if(topic==='study'){
+   if(duration<5)result.push('Write one question about '+label+' and answer it from memory.');
+   else {
+    const recall=Math.floor(duration*0.4), check=Math.floor(duration*0.4);
+    result.push(clock(slot[0])+' · Recall ('+recall+' min). List what you remember without notes.',
+     clock(slot[0]+recall)+' · Check ('+check+' min). Compare with your notes and correct one gap.',
+     clock(slot[0]+recall+check)+' · Practise ('+(duration-recall-check)+' min). Write and answer a question about the gap.');
+   }
+  }
+  else if(topic==='day' && goal)result.push('This block is reserved in the suggestion only. Add it in Planner to save it. Clear the goal to plan from your available tasks.');
   else result.push('Use Pomodoro for this block. Leave a short break before the next commitment.');
   return result;
  };
  local.setup = host => {
   const section=v5Cell('section','product-card local-assistant');
-  section.innerHTML='<h2>Local assistant</h2><p>Plan with simple rules on this device. No account, network or API key is needed.</p><label>Help me with<select id="localTopic"></select></label><label>Goal or topic (optional)<input id="localGoal" maxlength="240" placeholder="Prepare a biology presentation"></label><div class="q-form-row"><label>Available from<input type="time" id="localFrom"></label><label>Until<input type="time" id="localUntil"></label></div><label class="q-check-label"><input type="checkbox" id="localUseRecords">Use my tasks, calendar, habits, focus and subjects on this device for this tab</label><button type="button" class="add-btn" id="localGenerate">Get local guidance</button><p id="localStatus" role="status"></p><ol id="localOutput"></ol>';
+  section.innerHTML='<h2>Local assistant</h2><p>Rule-based planning on this device. No live AI, account or API key required.</p><label>Help me with<select id="localTopic"></select></label><label>Goal or topic (optional)<input id="localGoal" maxlength="240" placeholder="Prepare a biology presentation"></label><div class="q-form-row"><label>Available from<input type="time" id="localFrom"></label><label>Until<input type="time" id="localUntil"></label></div><label class="q-check-label"><input type="checkbox" id="localUseRecords">Use my tasks, calendar, habits, focus and subjects on this device for this tab</label><button type="button" class="add-btn" id="localGenerate">Get local guidance</button><p id="localStatus" role="status"></p><ol id="localOutput"></ol>';
   host.before(section);
   for(const [value,label] of topics) byId('localTopic').append(new Option(label,value));
   const now=new Date(),start=Math.min(now.getHours()*60+now.getMinutes(),1438);
   byId('localFrom').value=clock(start);byId('localUntil').value=clock(Math.min(1439,start+120));
   local.clear=()=>{byId('localOutput').replaceChildren();byId('localStatus').textContent=''};
   byId('localUseRecords').onchange=()=>{local.clear();FF.ai.renderFacts()};
+  const topic=byId('localTopic'),goal=byId('localGoal'),status=byId('localStatus');
+  const updateFields=()=>{
+   const kind=topic.value;
+   section.querySelector('.q-form-row').hidden=!timed(kind);
+   goal.placeholder=kind==='study'?'Cell division':kind==='habit'?'Read two pages':'Prepare a biology presentation';
+   goal.parentElement.firstChild.textContent=kind==='goal'?'Goal (required)':kind==='habit'?'Habit (optional)':'Goal or topic (optional)';
+   goal.required=kind==='goal';
+   goal.parentElement.hidden=['priority','progress','space'].includes(kind);
+  };
+  topic.addEventListener('change',updateFields);
+  updateFields();
+  goal.addEventListener('keydown',e=>{
+   if(e.key==='Enter' && !e.isComposing){e.preventDefault();byId('localGenerate').click()}
+  });
   section.addEventListener('input',local.clear);
   byId('localGenerate').onclick=()=>{
    local.clear();
+   status.dataset.state='ready';
    try {
     if(byId('localUseRecords').checked && (!local.allowed()||!FFStorage.checkGeneration()))throw Error('Workspace changed or storage needs attention. Reopen the assistant before including records.');
     const advice=local.advice({topic:byId('localTopic').value,goal:byId('localGoal').value,start:byId('localFrom').value,end:byId('localUntil').value,read:local.allowed()});
     byId('localOutput').replaceChildren(...advice.map(text=>v5Cell('li','',text)));
     byId('localStatus').textContent='Local suggestion ready. Your records have not been changed.';
-   }catch(error){byId('localStatus').textContent=error.message}
+   }catch(error){
+    status.dataset.state='error';
+    status.textContent=error.message;
+    if(goal.required&&!goal.value.trim())goal.focus();
+    else if(timed(topic.value))byId('localFrom').focus();
+   }
   };
  };
 })();
@@ -4621,7 +4806,9 @@ syncSoundControls();updatePomodoroDisplay();
   }catch(e){badge.textContent='Live service unavailable · local tools available';A.status(e.message,true)}
   finally{button.disabled=false}
  };
- A.render=()=>{A.renderFacts();FF.localAssistant.clear?.()};
+ A.render=()=>{
+  $('a13LocalStudy').textContent=FF.student.enabled?'Open study tools':'Set up study tools';
+  A.renderFacts();FF.localAssistant.clear?.()};
  A.setup=()=>{
   A.generation=FFStorage.generation;try{const raw=sessionStorage.getItem(cacheKey);if(raw){const x=FF.parseBackupText(raw);if(!A.historyValid(x))throw Error();A.messages=x.messages;A.draft=x.draft;A.generation=x.generation;A.cacheFingerprint=raw}}catch{try{A.cacheIssue=sessionStorage.getItem(cacheKey)}catch{}}
   ffNavItems.assistant=['sparkles','FocusFlow AI'];ffIconPaths.sparkles='<path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/><path d="M20 3v4m-2-2h4"/>';
@@ -4633,7 +4820,10 @@ syncSoundControls();updatePomodoroDisplay();
   FF.localAssistant.setup(page.querySelector('.a13-layout'));
   A.settings();$('a13Prompt').value=A.draft;A.renderChat();A.renderFacts();if(A.cacheIssue!==null)A.status('Unreadable conversation bytes are retained. Export chat for recovery, then clear this conversation.',true);else if(A.generation!==FFStorage.generation)A.status('Older-workspace conversation: copy/export only. Clear it to start in this workspace.',true);
   for(const prompt of ['Help me organise a realistic day.','Break a large goal into small tasks.','Plan revision using topics I provide.','Help me build a sustainable habit.']){const b=ffButton(prompt,()=>{$('a13Prompt').value=prompt;A.draft=prompt;A.persist();$('a13Prompt').focus()});$('a13Prompts').append(b)}
-  $('a13OpenSettings').onclick=()=>{showPage('settings');$('a13Settings').scrollIntoView({block:'start'});$('a13Endpoint').focus()};$('a13Export').onclick=A.export;$('a13Clear').onclick=A.clear;$('a13Check').onclick=A.check;$('a13LocalPlan').onclick=()=>{showPage('tasks');$('sPlanForm').scrollIntoView({block:'start'});$('sPlanDate').focus()};$('a13LocalStudy').onclick=()=>showPage(FF.student.enabled?'study':'settings');$('a13Composer').onsubmit=e=>{e.preventDefault();A.prepare()};FF.dialogs.register('a13ConsentModal',()=>{A.pending=null;FF.closeDialog('a13ConsentModal')});$('a13ConsentCancel').onclick=()=>{A.pending=null;FF.closeDialog('a13ConsentModal')};$('a13ConsentSend').onclick=A.send;$('a19Retry').onclick=A.prepare;$('a13Cancel').onclick=A.cancel;
+  $('a13OpenSettings').onclick=()=>{showPage('settings');$('a13Settings').scrollIntoView({block:'start'});$('a13Endpoint').focus()};$('a13Export').onclick=A.export;$('a13Clear').onclick=A.clear;$('a13Check').onclick=A.check;$('a13LocalPlan').onclick=()=>{showPage('tasks');$('sPlanForm').scrollIntoView({block:'start'});$('sPlanDate').focus()};$('a13LocalStudy').onclick=()=>{
+   if(FF.student.enabled)showPage('study');
+   else {showPage('settings');$('stEnabled').focus()}
+  };$('a13Composer').onsubmit=e=>{e.preventDefault();A.prepare()};FF.dialogs.register('a13ConsentModal',()=>{A.pending=null;FF.closeDialog('a13ConsentModal')});$('a13ConsentCancel').onclick=()=>{A.pending=null;FF.closeDialog('a13ConsentModal')};$('a13ConsentSend').onclick=A.send;$('a19Retry').onclick=A.prepare;$('a13Cancel').onclick=A.cancel;
   let debounce=null;$('a13Prompt').oninput=()=>{A.draft=$('a13Prompt').value;clearTimeout(debounce);debounce=setTimeout(A.persist,500)};window.addEventListener('pagehide',()=>{clearTimeout(debounce);A.persist()});
   $('a13SettingsForm').onsubmit=e=>{e.preventDefault();const scopes=Object.fromEntries(['tasks','habits','focus','subjects','history'].map(s=>[s,$('a13Scope-'+s).checked]));if(FF.savePreferences({ai13:{endpoint:'/api/assistant',scopes}}))$('a13SettingsStatus').textContent='Sharing preferences saved. Each request still needs confirmation.';else $('a13SettingsStatus').textContent='Not saved. Review the storage warning.'};
   window.addEventListener('storage',e=>{if(e.key==='focusflowDataGeneration'||e.key===null)A.cancel();if(e.key==='focusflowPreferences')A.settings()});
@@ -4702,7 +4892,7 @@ syncSoundControls();updatePomodoroDisplay();
  };
  R.about=(section=null)=>{showPage('about');if(section){$(section).scrollIntoView({block:'start'});$(section).querySelector('h2').focus({preventScroll:true})}};
  R.setup=()=>{
-  const intro=el('div','l15-intro-grid');for(const[icon,title,copy]of [['inbox','Plan one useful day','Capture tasks, choose priorities and leave room in your calendar.'],['habits','Build a repeatable routine','Track habits with flexible goals, skips and time to rest.'],['timer','Protect a focus block','Work on one thing, take a break and reflect on real progress.']]){const item=el('div','l15-intro-item');item.innerHTML=ffIcon(icon);item.append(el('strong','',title),el('p','product-muted',copy));item.append(ffButton(({inbox:'Add your first task',habits:'Add your first habit',timer:'Open the focus timer'})[icon],()=>{if(icon==='inbox'){v5Selected=v5Today();openTaskEditor()}else if(icon==='habits')openModal();else showPage('pomodoro')}));intro.append(item)}$('pOnboarding').querySelector('.q-actions').before(intro);
+  const intro=el('div','l15-intro-grid');for(const[icon,title,copy]of [['inbox','Pick one task','Give one assignment a start time. See it in Planner.'],['habits','Start a routine','Try ten minutes of reading three days a week.'],['timer','Set a timer','Work for 25 minutes, then take a short break.']]){const item=el('div','l15-intro-item');item.innerHTML=ffIcon(icon);item.append(el('strong','',title),el('p','product-muted',copy));item.append(ffButton(({inbox:'Add your first task',habits:'Add your first habit',timer:'Open the focus timer'})[icon],()=>{if(icon==='inbox'){v5Selected=v5Today();openTaskEditor()}else if(icon==='habits')openModal();else showPage('pomodoro')}));intro.append(item)}$('pOnboarding').querySelector('.q-actions').before(intro);
   const startGuide=el('details','x-faq');
   startGuide.id='ffStartGuide';
   startGuide.append(el('summary','','Getting started with FocusFlow'));
@@ -4711,7 +4901,7 @@ syncSoundControls();updatePomodoroDisplay();
   startGuide.append(steps,el('p','product-muted','Your workspace lives in this browser profile. A different browser, address or file location can open an empty workspace. Reopen the original location before trying a restore.'));
   $('pOnboarding').append(startGuide);
   const page=el('section','l15-about');page.id='aboutPage';page.style.display='none';page.setAttribute('aria-labelledby','l15AboutTitle');page.innerHTML='<header class="product-page-head"><div><p class="p13-kicker">A WORKSPACE YOU CONTROL</p><h1 id="l15AboutTitle">About FocusFlow</h1><p>Plan with clarity. Build habits at your own pace. Make time to focus.</p></div><button type="button" id="l15AboutHome" class="v5-small-btn">Back to dashboard</button></header><section class="product-card"><h2 tabindex="-1">A practical, local-first productivity workspace</h2><p>FocusFlow connects daily planning, tasks, habits and focused work. Student tools are optional. You can start with one task and use more only when they help.</p><p id="l15Version" class="product-muted"></p><div class="q-actions"><button type="button" id="l15AboutSetup" class="v5-small-btn">Resume quick setup</button><button type="button" id="l15AboutHelp" class="v5-small-btn">Help and FAQ</button><button type="button" id="l15AboutFeedback" class="v5-small-btn">Describe a problem</button></div></section><section id="l15FeatureOverview" class="product-card"><h2 tabindex="-1">What you can use today</h2><div id="l15Features" class="l15-feature-grid"></div><p class="product-muted">These local features need no account or live AI. Statistics use your retained recorded activity; a planned block does not become completed study time.</p></section><section id="l15Privacy" class="product-card"><h2 tabindex="-1">Your privacy, in plain language</h2><dl class="l15-data-facts"><dt>Your records stay here</dt><dd>Tasks, habits, notes and settings stay in this browser location. They are not encrypted. Someone with access to your browser profile or an exported file may be able to read them.</dd><dt>Backups are files you save</dt><dd>There is no cloud backup or sync. Download a JSON backup and check that it was saved. Moving a file, changing the website address, clearing browser data or using another browser can open a separate workspace. Keep your old copy until you have verified a restore.</dd><dt>AI sharing is optional</dt><dd>Live AI needs a configured same-origin server and provider access. You choose record categories and review the exact request before sending. Your question can itself contain private information. Keys belong on the server, never in this HTML. Suggestions need your review and Save before a new task is added.</dd><dt>Conversations are per tab</dt><dd>AI conversation history and editor drafts use this tab’s browser cache. They are separate from normal backups and may be lost on tab close or browser cleanup. Export conversations separately if you need to keep them.</dd><dt>External music has its own service</dt><dd>Starting an embedded Spotify or Apple Music player contacts that provider and may require internet access, permission or an account. FocusFlow does not supply music subscriptions or control provider policies.</dd><dt>Feedback stays under your control</dt><dd>The feedback form saves a local draft or downloads your reviewed report. It does not submit reports automatically. Share a report yourself through a channel you choose.</dd></dl><div class="q-actions"><button type="button" id="l15AboutData" class="v5-small-btn">Data and backup settings</button><button type="button" id="l15AboutAI" class="v5-small-btn">AI sharing and setup</button></div></section><section id="l15Requirements" class="product-card"><h2 tabindex="-1">Browser requirements and current limits</h2><ul><li>Use a current browser with JavaScript and local browser storage enabled. Keep downloaded backups; private browsing and browser cleanup can remove stored records.</li><li>Browser permission, a secure context, Web Locks, Web Crypto and IndexedDB are needed for desktop reminder attempts. In-app reminders remain available when supported storage works.</li><li>Reminders and timer sounds need an open page. Sleep, tab suspension and OS policies can delay them. There is no closed-page push service or guaranteed OS delivery.</li><li>A downloaded file and an HTTPS website may use different storage. Direct-file behavior varies by browser. Review the release documentation for the browsers actually tested.</li><li>LocalStorage is not a transactional database. Close other tabs before restoring data and avoid simultaneous edits to the same record.</li></ul><p class="product-muted">Public multi-user AI hosting, cloud sync, encrypted storage, autonomous AI edits and external-calendar integration are not included. Live AI setup and cross-browser or physical-device validation must be evaluated separately.</p><button type="button" id="l15AboutWorking" class="v5-small-btn">Adjust working preferences</button></section>';
-  document.querySelector('.main').append(page);$('l15Version').textContent='Version '+FF.version+' · Batch 26 · Local-features release candidate';
+  document.querySelector('.main').append(page);$('l15Version').textContent='Version '+FF.version+' · Local-first workspace';
   for(const[title,copy]of [['Daily planning','Priorities, a daily timeline, saved dashboard layouts and local schedule suggestions.'],['Task management','Inbox, tags, subtasks, dependencies, recurring exceptions, deadlines and guarded undo.'],['Habit tracking','Flexible weekly goals, pause and skip options, history, journals and actual-record milestones.'],['Focus and breaks','Independent focus and break countdowns, notes, reviews, recorded history and recovery.'],['Optional study tools','Subjects, exams, assignments, revision checklists and recorded study reports.'],['Data you control','Validated JSON backups, restore previews, recovery tools and local data-management controls.']]){const card=el('article','l15-feature');card.append(el('h3','',title),el('p','product-muted',copy));$('l15Features').append(card)}
   ffNavItems.about=['help','About'];FF.experience.help.about=['About FocusFlow','Local-first planning, habits, focus and optional study tools. Open About from Settings for the feature overview, understandable privacy information and browser limits.'];FF.experience.help.privacy=['Your data and external services','Records and backups are local and unencrypted. AI sharing is optional and reviewed per request; conversations are separate per-tab cache. External music contacts its provider only when you use its player. Open About for the full explanation.'];
   const gateway=$('xAbout');gateway.replaceChildren(el('summary','','About FocusFlow'),el('p','product-muted','Features, privacy, browser requirements and current limits in one place.'),ffButton('Open About FocusFlow',()=>R.about()));
@@ -4908,7 +5098,9 @@ syncSoundControls();updatePomodoroDisplay();
   $('ffInboxCapture').onsubmit=event=>{
    event.preventDefault();
    const field=$('ffInboxTitle'),status=$('ffInboxStatus'),title=field.value.trim();
-   if(!title){status.textContent='Enter a task title first.';field.focus();return}
+   field.oninput=()=>{status.textContent='';field.removeAttribute('aria-invalid')};
+   if(!title){field.setAttribute('aria-invalid','true');status.textContent='Enter a task title first.';field.focus();return}
+   field.removeAttribute('aria-invalid');
    const task={id:FF.id('task'),title,date:'',time:'',duration:30,priority:'normal',done:false,createdAt:new Date().toISOString()};
    if(FF.taskMutation(tasks=>tasks.push(task))){
     field.value='';status.textContent='Added to Inbox. Schedule it when you’re ready.';field.focus();
@@ -5067,7 +5259,7 @@ syncSoundControls();updatePomodoroDisplay();
  FF.renderFocus=()=>{
   const sessions=v5FocusLog.filter(s=>s.date===v5Today()),mins=sessions.reduce((n,s)=>n+s.minutes,0);$('qFocusMetrics').replaceChildren(ffMetric('Completed time',Math.round(mins)+'m','Goal '+FF.preferences.focusGoal+'m'),ffMetric('Sessions',sessions.length,'Completed today'),ffMetric('Distractions',sessions.reduce((n,s)=>n+(s.distractions?.length||0),0),'Recorded in completed sessions'));
   const box=$('qFocusHistory');box.replaceChildren(el('h3','','Session history'));FF.renderFocusCalendar();if(!v5FocusLog.length){box.append(el('p','product-muted','Your first completed session will appear here with its notes and review. Start a focus block in Pomodoro to begin.'));return}
-  const month=v5Date(FF.focusMonth).slice(0,7),query=FF.focusFilters.query.toLowerCase();const filtered=v5FocusLog.filter(s=>(FF.focusDay==='month'?s.date.startsWith(month):!FF.focusDay||s.date===FF.focusDay)&&(FF.focusFilters.review==='all'||FF.focusFilters.review==='reviewed'&&s.review||FF.focusFilters.review==='pending'&&!s.review)&&(!query||[s.goal,s.notes,s.review?.completed,s.review?.improve,...(s.distractions||[]).map(x=>x.text)].join(' ').toLowerCase().includes(query)));$('sFocusFilterLabel').textContent=(FF.focusDay==='month'?month:FF.focusDay||'All dates')+' · '+filtered.length+' matching sessions';const sorted=filtered.slice().sort((a,b)=>(b.at||b.date).localeCompare(a.at||a.date));for(const s of sorted.slice(0,FF.historyLimit)){const row=el('article','q-session-history');const head=el('div','q-actions');head.append(el('strong','',s.date+' · '+Math.round(s.minutes)+'m'),ffButton(s.review?'View / edit review':'Review session',()=>FF.openReview(s.id)));row.append(head);if(FF.student.enabled&&s.subjectId)row.append(FF.student.subjectChip(s.subjectId));if(s.goal)row.append(el('p','p-session-goal','Goal · '+s.goal));if(s.notes)row.append(el('p','q-notes-copy',s.notes));row.append(el('small','',(s.distractions?.length||0)+' distractions'+(s.review?' · Focus '+s.review.rating+' / 5':' · Not reviewed')));if(s.review?.completed)row.append(el('p','q-notes-copy',s.review.completed));box.append(row)}if(sorted.length>FF.historyLimit)box.append(ffButton('Show older sessions',()=>{FF.historyLimit+=30;FF.renderFocus()}));
+  const month=v5Date(FF.focusMonth).slice(0,7),query=FF.focusFilters.query.toLowerCase();const filtered=v5FocusLog.filter(s=>(FF.focusDay==='month'?s.date.startsWith(month):!FF.focusDay||s.date===FF.focusDay)&&(FF.focusFilters.review==='all'||FF.focusFilters.review==='reviewed'&&s.review||FF.focusFilters.review==='pending'&&!s.review)&&(!query||[s.goal,s.notes,s.review?.completed,s.review?.improve,...(s.distractions||[]).map(x=>x.text)].join(' ').toLowerCase().includes(query)));$('sFocusFilterLabel').textContent=(FF.focusDay==='month'?month:FF.focusDay||'All dates')+' · '+filtered.length+' matching sessions · '+Math.round(filtered.reduce((sum,s)=>sum+s.minutes,0))+' min';const sorted=filtered.slice().sort((a,b)=>(b.at||b.date).localeCompare(a.at||a.date));for(const s of sorted.slice(0,FF.historyLimit)){const row=el('article','q-session-history');const head=el('div','q-actions');row.classList.toggle('reviewed',!!s.review);head.append(el('strong','',s.date+' · '+Math.round(s.minutes)+'m'),ffButton(s.review?'View / edit review':'Review session',()=>FF.openReview(s.id)));row.append(head);if(FF.student.enabled&&s.subjectId)row.append(FF.student.subjectChip(s.subjectId));if(s.goal)row.append(el('p','p-session-goal','Goal · '+s.goal));if(s.notes)row.append(el('p','q-notes-copy',s.notes));row.append(el('small','',(s.distractions?.length||0)+' distractions'+(s.review?' · Focus '+s.review.rating+' / 5':' · Not reviewed')));if(s.review?.completed)row.append(el('p','q-notes-copy',s.review.completed));box.append(row)}if(sorted.length>FF.historyLimit)box.append(ffButton('Show older sessions',()=>{FF.historyLimit+=30;FF.renderFocus()}));
  };
  FF.openReview=id=>{FF.drafts?.beforeOpen('review');const s=v5FocusLog.find(x=>x.id===id);if(!s){FF.toast('This session is no longer available.');return}FF.reviewId=id;FF.reviewBaseline=FF.clone(s.review||null);$('qReviewSummary').textContent=s.date+' · '+Math.round(s.minutes)+' minutes · '+(s.distractions?.length||0)+' distractions';$('qReviewCompleted').value=s.review?.completed||'';$('qReviewRating').value=s.review?.rating||3;$('qReviewImprove').value=s.review?.improve||'';$('qReviewError').textContent='';FF.drafts.begin('review',id,FF.reviewBaseline);FF.dialog('qReviewModal')};
  $('qReviewForm').addEventListener('submit',e=>{e.preventDefault();$('qReviewError').textContent='';const ok=FF.attempt(()=>{const next=FF.json('focusflowV5FocusLog',v5FocusLog).map(s=>({...s})),s=next.find(s=>s.id===FF.reviewId);if(!s)throw Error('This session no longer exists.');FF.assertUnchanged(s.review||null,FF.reviewBaseline);s.review={completed:$('qReviewCompleted').value.trim(),rating:Number($('qReviewRating').value),improve:$('qReviewImprove').value.trim(),at:new Date().toISOString()};s.reviewPending=false;FFStorage.commit({focusflowV5FocusLog:JSON.stringify(next)});v5FocusLog=next;FF.drafts.saved('review');FF.closeDialog('qReviewModal');FF.refresh(['focus']);FF.toast('Session review saved.');return true});if(!ok)$('qReviewError').textContent='Review was not saved. Your draft is kept. Copy it, then reopen to review newer changes or resolve the storage warning.';});
@@ -5153,6 +5345,19 @@ syncSoundControls();updatePomodoroDisplay();
   byId('a13Settings').querySelector('details').style.display = 'none';
   byId('a13Settings').tabIndex = -1;
   byId('a13OpenSettings').onclick = () => { showPage('settings'); byId('a13Settings').focus(); };
+  // The static service cannot send or export a live conversation.
+  const page=byId('assistantPage');
+  page.classList.add('local-only');
+  page.querySelector('.a13-head h1').textContent='Planning assistant';
+  page.querySelector('.p13-kicker').textContent='ON THIS DEVICE';
+  page.querySelector('.a13-head p:last-child').textContent='Live AI is off in this demo. Suggestions never change your records.';
+  page.querySelector('.a13-chat').hidden=true;
+  byId('a13OpenSettings').textContent='Assistant privacy';
+  const assistantLink=document.querySelector('.nav button[data-page="assistant"]');
+  assistantLink.querySelector('.ff-nav-text').textContent='Assistant';
+  assistantLink.title='Local planning assistant';
+  assistantLink.setAttribute('aria-label',assistantLink.title);
+  ffNavItems.assistant[1]='Assistant';
   const about = document.querySelector('.logo');
   const link = document.createElement('a');
   link.href = '../';
