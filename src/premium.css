@@ -10,16 +10,19 @@
  --cal-cell-bg:#fff;--cal-muted-bg:#f7f8f6;--cal-selected-bg:#fcf7eb;
  --p13-button:#94661b;--p13-on-button:#fff;--p13-inset:#f8f9f7;--p13-ring:#e0d8c7;
 }
+/* Midnight surfaces, mint controls and cool blue secondary data. */
 html.global-dark{
- --theme-bg:#101211;--theme-sidebar:#141615;--theme-card:#1a1d1b;--theme-input:#151815;
- --theme-text:#f1f2ed;--theme-muted:#a8afa6;--theme-border:#343a33;--theme-hover:#2c2c23;
- --theme-accent:#e8c581;--accent-strong:#f3d59f;--accent-soft:#302a1e;
- --b2-hero:#1c201c;--b2-hero-edge:#62563c;--b2-meter:#20251f;--b2-line:#514932;--b2-hover:#242922;
- --positive:#8bd3a9;--positive-soft:#21372b;--warning:#e8c581;--danger:#f3a0aa;
- --shadow:0 5px 24px #00000016;--shadow-hover:0 8px 28px #00000025;
- --cal-normal-bg:#302a1e;--cal-normal-text:#edd094;--cal-normal-edge:#5c4b28;
- --cal-cell-bg:#1a1d1b;--cal-muted-bg:#151815;--cal-selected-bg:#29291e;
- --p13-button:#e8c581;--p13-on-button:#252117;--p13-inset:#151815;--p13-ring:#3a3d32;
+ --theme-bg:#090f19;--theme-sidebar:#0d1522;--theme-card:#121e2d;--theme-input:#0c1624;
+ --theme-text:#eff6ff;--theme-muted:#abbdd1;--theme-border:#29394d;--theme-hover:#1c3044;
+ --theme-accent:#64efd0;--accent-strong:#a1ffe7;--accent-soft:#123635;
+ --b2-hero:#122335;--b2-hero-edge:#305562;--b2-meter:#0d1e2d;--b2-line:#2b4858;--b2-hover:#1a2d40;
+ --positive:#80ebae;--positive-soft:#14352f;--warning:#ffc29f;--danger:#ff9eae;
+ --shadow:0 5px 24px #02061224;--shadow-hover:0 8px 28px #02061244;
+ --cal-normal-bg:#183153;--cal-normal-text:#acd3ff;--cal-normal-edge:#365981;
+ --cal-low-bg:#252846;--cal-low-text:#c8c3ff;--cal-low-edge:#484a79;
+ --cal-cell-bg:#121e2d;--cal-muted-bg:#0e1928;--cal-selected-bg:#133437;
+ --p13-button:var(--theme-accent);--p13-on-button:#052523;--p13-inset:#0d1725;--p13-ring:#2a4055;
+ --timer-glow:#51fbd32e;
 }
 body{font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.016em}
 h1,h2,h3{letter-spacing:-.04em}h1{font-weight:750}h2{font-size:1.125rem}h3{font-size:1rem}
@@ -179,10 +182,6 @@ html.global-light {
  --theme-muted:#625e54;--theme-border:#e1dcd1;--p13-inset:#f7f4ec;
  --b2-hero:#fffdf7;--b2-meter:#f8f3e8;--cal-cell-bg:#fffefb;--cal-muted-bg:#f6f3ed;
 }
-html.global-dark {
- --theme-bg:#121311;--theme-card:#1c1d1a;--theme-sidebar:#171815;--theme-input:#161714;
- --theme-muted:#bdbbae;--theme-border:#393a33;--b2-hero:#21211b;--b2-meter:#191a16;
-}
 .main h1,.main h2,.stat-value,.timer-display{font-variant-numeric:tabular-nums}
 .main h1{letter-spacing:-.042em;text-wrap:balance}
 .main h1:focus:not(:focus-visible){outline:none}
@@ -228,7 +227,7 @@ html.global-dark {
 #v5TaskForm label,#eventForm label{line-height:1.5}
 #qTaskError:not(:empty),#eventError:not(:empty),#localStatus[data-state=error]{color:var(--danger);font-weight:650}
 #pomodoroRing{box-shadow:0 0 0 8px var(--p13-inset),0 0 0 9px var(--theme-border)}
-#pomodoroRing[data-running=true]{box-shadow:0 0 0 9px var(--accent-soft),0 0 45px #c9973724}
+#pomodoroRing[data-running=true]{box-shadow:0 0 0 9px var(--accent-soft),0 0 45px var(--timer-glow,#c9973724)}
 #pomodoroTime{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
 #pomodoroStartBtn{min-width:min(10.5rem,100%);min-height:46px}
 #pomodoroStatus{color:var(--theme-muted)}
@@ -265,3 +264,19 @@ html.global-dark {
  .ff-daily-hero .ff-hero-meter{align-self:start;padding-block:32px}
  .ff-daily-hero .ff-hero-ring{width:clamp(116px,10vw,150px)}
 }
+
+html.global-dark .main .ff-daily-hero{
+ background:radial-gradient(ellipse at 95% 0%,#14615766,transparent 65%),
+            linear-gradient(125deg,#152e42,var(--b2-hero) 55%,#17233e);
+}
+html.global-dark .ff-hero-meter{background:#0b1929c9}
+html.global-dark .ff-hero-ring{box-shadow:0 0 28px #64efd015}
+html.global-dark .snapshot-item:nth-child(2) progress{--bar-color:#90bfff}
+html.global-dark .snapshot-item:nth-child(3) progress{--bar-color:#b7adff}
+html.global-dark .snapshot-item progress::-webkit-progress-value{background:var(--bar-color,var(--theme-accent))}
+html.global-dark .snapshot-item progress::-moz-progress-bar{background:var(--bar-color,var(--theme-accent))}
+html.global-dark .sidebar .nav button.active{background:linear-gradient(100deg,#16413e,#112934)}
+html.global-dark :is(.ff-brand-mark,.add-btn,.pom-start,.save,.start,#xStartSetup):not(:hover):not(:disabled){
+ background:linear-gradient(110deg,#77f3ce,#59dfed);
+}
+html.global-dark .pomodoro-card{background:radial-gradient(ellipse at 50% 180px,#143944,transparent 340px),var(--theme-card)}
