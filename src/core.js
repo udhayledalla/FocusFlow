@@ -1,5 +1,5 @@
 /* FocusFlow 5.0.6: safe local persistence and validation. No external runtime. */
-const FF = window.FF = {version:'5.19',ready:false};
+const FF = window.FF = {version:'5.20',ready:false};
 /* Targeted local writes, validation and restore/deletion generation guards. */
 const FFStorage = (()=>{
  'use strict';

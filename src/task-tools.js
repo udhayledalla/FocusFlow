@@ -145,7 +145,9 @@
   $('ffInboxCapture').onsubmit=event=>{
    event.preventDefault();
    const field=$('ffInboxTitle'),status=$('ffInboxStatus'),title=field.value.trim();
-   if(!title){status.textContent='Enter a task title first.';field.focus();return}
+   field.oninput=()=>{status.textContent='';field.removeAttribute('aria-invalid')};
+   if(!title){field.setAttribute('aria-invalid','true');status.textContent='Enter a task title first.';field.focus();return}
+   field.removeAttribute('aria-invalid');
    const task={id:FF.id('task'),title,date:'',time:'',duration:30,priority:'normal',done:false,createdAt:new Date().toISOString()};
    if(FF.taskMutation(tasks=>tasks.push(task))){
     field.value='';status.textContent='Added to Inbox. Schedule it when you’re ready.';field.focus();

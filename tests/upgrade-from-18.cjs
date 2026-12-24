@@ -1,6 +1,6 @@
 /* Requires the original, verified release. Only disposable browser contexts are used. */
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'focusflow_v5_19.html'),'utf8');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'focusflow_v5_20.html'),'utf8');
 const prior=fs.readFileSync(process.argv[2]||path.resolve(root,'../focusflow-batch-18/focusflow_v5_11.html'),'utf8');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 assert.equal(sha(prior),'8d53039a57208e5f138081962e125eb384e295b69f14d3d27bb6935d667e9cc6');
@@ -22,7 +22,7 @@ assert.equal(sha(prior),'8d53039a57208e5f138081962e125eb384e295b69f14d3d27bb6935
   await p.reload();await ready(p);const snapshot=await data(p);app=html;await p.reload();await ready(p);
   assert.deepEqual(await data(p),snapshot);assert(await p.evaluate(b=>!!FF.validateBackup(b),before));results.push('Batch 18 upgrade retains tasks including extension fields, habits, journal, focus log and preferences.');
   await p.evaluate(()=>{FF.relationships.save('a',v5Tasks[0],['b','c'],[]);FF.archiveHabit('h',true);FF.events.write(null,{id:'meet',title:'Study club',start:'2026-12-01',time:'',duration:0,repeat:'daily',end:'',lead:null,exceptions:{'2026-12-05':null}})});
-  const after=await capture(p);assert.equal(after.version,'5.19');assert.deepEqual(JSON.parse(after.data.focusflowV5Tasks)[0].extraPrerequisites,['c']);assert(JSON.parse(after.data.focusflowHabits)[0].archivePeriods.length);assert(Object.hasOwn(JSON.parse(after.data.focusflowCalendarEvents)[0].exceptions,'2026-12-05'));
+  const after=await capture(p);assert.equal(after.version,'5.20');assert.deepEqual(JSON.parse(after.data.focusflowV5Tasks)[0].extraPrerequisites,['c']);assert(JSON.parse(after.data.focusflowHabits)[0].archivePeriods.length);assert(Object.hasOwn(JSON.parse(after.data.focusflowCalendarEvents)[0].exceptions,'2026-12-05'));
   await p.evaluate(()=>FF.events.write(FF.events.records[0],null));await Promise.all([p.waitForEvent('load'),p.evaluate(b=>FF.restoreBackup(FF.validateBackup(b)),after)]);await ready(p);
   assert.deepEqual(await p.evaluate(()=>[FF.events.records[0].title,FF.events.on('2026-12-05').length,FF.parents(v5Tasks[0]),FF.archivedOn(habits[0],v5Today())]),['Study club',0,['b','c'],true]);results.push('Batch 21 export and restore preserve events, exceptions, multiple prerequisites and archived habits.');
   const rejected=await p.evaluate(b=>{const bad=structuredClone(b);const events=JSON.parse(bad.data.focusflowCalendarEvents);events[0].duration=-1;bad.data.focusflowCalendarEvents=JSON.stringify(events);try{FF.validateBackup(bad);return false}catch{return true}},after);assert(rejected);results.push('Invalid event import rejected before writes.');

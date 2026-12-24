@@ -12,7 +12,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('destination', type=Path, help='A new directory; an existing path is refused')
 parser.add_argument('--beta', action='store_true', help='Include reviewed static-host headers, local-only capability JSON and a helpful 404')
 args = parser.parse_args()
-source = root / 'focusflow_v5_19.html'
+source = root / 'focusflow_v5_20.html'
 raw = source.read_bytes()
 digest = hashlib.sha256(raw).hexdigest()
 extras = {}

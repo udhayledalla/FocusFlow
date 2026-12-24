@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname,'..');
-const html = fs.readFileSync(path.join(root,'focusflow_v5_19.html'),'utf8');
+const html = fs.readFileSync(path.join(root,'focusflow_v5_20.html'),'utf8');
 const artifactSha256 = crypto.createHash('sha256').update(html).digest('hex');
 const out = process.env.FOCUSFLOW_TEST_OUT || path.join(root,'test-results');
 const results = [], layout = [];

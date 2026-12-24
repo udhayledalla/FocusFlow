@@ -172,3 +172,96 @@ html[data-workspace-density=compact] .product-card,html[data-workspace-density=c
 .local-assistant .q-form-row{grid-column:1/-1}.local-assistant .add-btn{justify-self:start;min-height:44px}
 .local-assistant ol:empty,.local-assistant p:empty{display:none}.local-assistant li{overflow-wrap:anywhere;margin-block:.35em}
 @media(max-width:600px){.local-assistant{grid-template-columns:minmax(0,1fr)}.a13-message,.a13-proposal{overflow-wrap:anywhere}}
+
+/* V5.20 • daily workspace */
+html.global-light {
+ --theme-bg:#f8f5ee;--theme-sidebar:#fdfbf6;--theme-card:#fffefb;--theme-input:#fff;
+ --theme-muted:#625e54;--theme-border:#e1dcd1;--p13-inset:#f7f4ec;
+ --b2-hero:#fffdf7;--b2-meter:#f8f3e8;--cal-cell-bg:#fffefb;--cal-muted-bg:#f6f3ed;
+}
+html.global-dark {
+ --theme-bg:#121311;--theme-card:#1c1d1a;--theme-sidebar:#171815;--theme-input:#161714;
+ --theme-muted:#bdbbae;--theme-border:#393a33;--b2-hero:#21211b;--b2-meter:#191a16;
+}
+.main h1,.main h2,.stat-value,.timer-display{font-variant-numeric:tabular-nums}
+.main h1{letter-spacing:-.042em;text-wrap:balance}
+.main h1:focus:not(:focus-visible){outline:none}
+.main .product-card,.main .card,.main .stat{border-radius:18px}
+.main .product-muted,.main .stat-small{line-height:1.55}
+.sidebar .nav button{font-weight:550;gap:12px}
+.sidebar .nav button:hover{background:var(--theme-hover);color:var(--theme-text)}
+.sidebar .nav button.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:750;box-shadow:inset 3px 0 var(--theme-accent)}
+.sidebar .nav button:focus-visible{outline-offset:-3px}
+.main .ff-daily-hero{
+ border-radius:22px;
+ background:radial-gradient(ellipse at 95% 0%,var(--accent-soft),transparent 63%),var(--b2-hero);
+ border-color:var(--b2-hero-edge);
+}
+#ffDailyTitle{font:normal clamp(1.8rem,3vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere;text-wrap:balance}
+#ffDayMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);align-items:start}
+.snapshot-item{display:grid;gap:5px;min-width:0}
+.snapshot-item small{font-size:.8rem;color:var(--theme-muted)}
+.snapshot-item strong{font-size:.9rem;color:var(--theme-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.snapshot-item progress{width:100%;height:6px;accent-color:var(--theme-accent);border:0;border-radius:6px;overflow:hidden;background:var(--theme-border)}
+.snapshot-item progress::-webkit-progress-bar{background:var(--theme-border)}
+.snapshot-item progress::-webkit-progress-value{background:var(--theme-accent);border-radius:6px}
+.ff-priority-entry{border-inline-start:3px solid var(--b2-hero-edge);padding-inline-start:12px}
+.ff-bar i{border-radius:6px 6px 2px 2px}
+.ff-bar.current span{font-weight:800;color:var(--accent-strong)}
+.ff-bar.current i{background:var(--theme-accent)}
+#pOnboarding .l15-intro-item{border-radius:14px;gap:8px}
+#pOnboarding .l15-intro-item:first-child{background:var(--accent-soft);border-color:var(--b2-hero-edge)}
+#pOnboarding .x-check-state{display:inline-block;margin-inline-start:6px}
+.ff-empty{padding:clamp(18px,3vw,36px);border:1px dashed var(--theme-border);border-radius:14px}
+.week-strip{display:flex;flex-wrap:wrap;align-items:center;gap:5px;grid-column:1/-1;flex-basis:100%;margin-top:8px}
+.week-strip span{display:grid;place-items:center;width:1.55rem;height:1.6rem;border-radius:7px;color:var(--theme-muted);background:var(--theme-bg);font-size:.76rem;font-weight:700}
+.week-strip span[data-state=Done]{background:var(--p13-button);color:var(--p13-on-button)}
+.week-strip span[data-state=Skipped]{text-decoration:line-through}
+.week-strip span[data-state=Scheduled]{border:1px solid var(--theme-border)}
+.week-strip span.current{outline:2px solid var(--theme-accent);outline-offset:1px}
+.week-strip small{margin-inline-start:5px;color:var(--theme-muted)}
+#eventScopeHint{padding:12px;background:var(--accent-soft);color:var(--accent-strong);border-radius:10px;margin:0}
+#v5Calendar .ff3-day-cell{font-variant-numeric:tabular-nums;border-radius:10px}
+#v5Calendar .ff3-day-cell:hover{border-color:var(--theme-accent)}
+#v5Calendar .ff3-day-cell[aria-selected=true],#v5Calendar .ff3-day-cell.selected{box-shadow:inset 0 0 0 2px var(--theme-accent)}
+#v5Calendar .ff3-date{font-weight:750}
+#v5TaskForm label,#eventForm label{line-height:1.5}
+#qTaskError:not(:empty),#eventError:not(:empty),#localStatus[data-state=error]{color:var(--danger);font-weight:650}
+#pomodoroRing{box-shadow:0 0 0 8px var(--p13-inset),0 0 0 9px var(--theme-border)}
+#pomodoroRing[data-running=true]{box-shadow:0 0 0 9px var(--accent-soft),0 0 45px #c9973724}
+#pomodoroTime{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#pomodoroStartBtn{min-width:min(10.5rem,100%);min-height:46px}
+#pomodoroStatus{color:var(--theme-muted)}
+#qFocusHistory .q-session-history{border-inline-start:3px solid var(--theme-accent);padding-inline-start:16px}
+#qFocusHistory .reviewed{border-inline-start-color:var(--positive)}
+#qFocusHistory .q-actions{justify-content:space-between}
+.local-only .a13-chat,.local-assistant [hidden]{display:none!important}
+.local-only .a13-layout{grid-template-columns:1fr}
+.local-assistant .q-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.local-assistant #localOutput:not(:empty){padding:16px 20px 16px 40px;background:var(--accent-soft);border-radius:14px;line-height:1.6}
+#localOutput li::marker{color:var(--accent-strong);font-weight:800}
+#localStatus[data-state=ready]{color:var(--positive)}
+@media(min-width:901px){
+ .local-only[style*="display: block"]{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:20px;align-items:start}
+ .local-only>.a13-head{grid-column:1/-1}
+ .local-only .a13-aside{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .sidebar>.nav{scroll-padding-inline:12px;scroll-snap-type:x proximity}
+ .sidebar .nav button{min-height:44px;scroll-snap-align:start;gap:6px}
+ .sidebar .nav button.active{box-shadow:inset 0 -3px var(--theme-accent)}
+ .main .ff-daily-hero{padding:18px;gap:16px}
+ .main .ff-day-meta .snapshot-item strong{font-size:.8rem}
+ .week-strip small{flex-basis:100%;margin:5px 0}
+ .local-assistant .add-btn{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav button,.main button,.ff3-day-cell,#pomodoroRing{transition:background-color .16s,border-color .16s,box-shadow .16s,transform .12s}
+ .main button:active:not(:disabled){transform:translateY(1px)}
+ #localOutput:not(:empty){animation:guidance-in .18s ease-out}
+ @keyframes guidance-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(min-width:951px){
+ .ff-daily-hero .ff-hero-meter{align-self:start;padding-block:32px}
+ .ff-daily-hero .ff-hero-ring{width:clamp(116px,10vw,150px)}
+}

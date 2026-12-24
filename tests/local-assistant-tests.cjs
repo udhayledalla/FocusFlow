@@ -2,7 +2,7 @@
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),output=path.join(root,'test-results');
-const html=fs.readFileSync(path.join(root,'focusflow_v5_19.html'));
+const html=fs.readFileSync(path.join(root,'focusflow_v5_20.html'));
 const isWebKit=process.argv.includes('--webkit'),engine=isWebKit?'webkit':'chromium';
 const report={engine,artifactSha256:crypto.createHash('sha256').update(html).digest('hex'),tests:[],scans:[]};
 const day='2026-12-09', task=(id,title,date,time,duration=25)=>({id,title,date,time,duration,done:false,priority:'normal'});
@@ -21,7 +21,7 @@ const seed={focusflowV5Tasks:[task('early','Prepare draft',day,''),task('late','
   await p.clock.setFixedTime(new Date(day+'T09:00:00Z'));await p.goto('https://focusflow.test/');await p.waitForFunction(()=>window.FF?.ready);
   await p.evaluate(()=>showPage('assistant'));await c.setOffline(true);
   await p.locator('#localFrom').fill('10:00');await p.locator('#localUntil').fill('11:00');
-  async function ask(topic,goal=''){await p.locator('#localTopic').selectOption(topic);await p.locator('#localGoal').fill(goal);
+  async function ask(topic,goal=''){await p.locator('#localTopic').selectOption(topic);if(await p.locator('#localGoal').isVisible())await p.locator('#localGoal').fill(goal);
    await p.locator('#localGenerate').press('Enter');return p.locator('#localOutput').innerText()}
   const canonical=()=>p.evaluate(()=>[...Object.keys(localStorage)].filter(k=>['focusflowV5Tasks','focusflowHabits','focusflowSubjects','focusflowCalendarEvents','focusflowV5FocusLog'].includes(k)).sort().map(k=>localStorage.getItem(k)));
   const before=await canonical(),netBefore=requests.length;
@@ -32,6 +32,15 @@ const seed={focusflowV5Tasks:[task('early','Prepare draft',day,''),task('late','
   });
   await p.locator('#localUseRecords').check();
   await test('Daily plan fits event, buffer, task duration and reports overflow',async()=>{const s=await ask('day');assert.match(s,/10:35–11:00/);assert.match(s,/another window/);});
+  await test('Explicit goal is used even with record permission',async()=>assert.match(await ask('day','Prepare a poster'),/Prepare a poster/));
+  await test('Untimed requests ignore stale time inputs',async()=>{
+   await p.locator('#localUntil').fill('09:00');
+   assert.match(await ask('goal','Create slides'),/Create slides/);
+   assert.equal(await ask('study'),'');
+   assert.match(await p.locator('#localStatus').innerText(),/end after/);
+   await p.locator('#localUntil').fill('11:00');
+   assert.match(await ask('study','Diffusion'),/10:50 · Practise .5 min/);
+  });
   await test('Priority and overdue list includes prior scheduled item',async()=>assert.match(await ask('priority'),/1 past-due.*Missed item/));
   await test('Goal breakdown uses entered goal and validation',async()=>{assert.match(await ask('goal','Submit a lab report'),/Submit a lab report/);assert.equal(await ask('goal'),'');assert.match(await p.locator('#localStatus').innerText(),/Enter a goal/)});
   await test('Study and focus suggestions fit free window',async()=>{assert.match(await ask('study'),/10:30–10:55 · Biology/);assert.match(await ask('focus','Edit my outline'),/10:30–10:55 · Edit my outline/)});

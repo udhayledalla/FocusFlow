@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results'),HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_19.html'),'utf8'),axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
+const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results'),HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_20.html'),'utf8'),axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']}),results=[],errors=[];
  for(const mode of ['normal','corrupt','future']){
   const ctx=await browser.newContext({timezoneId:'Asia/Kolkata',reducedMotion:'reduce'});ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));await ctx.route('**/*',r=>r.fulfill({contentType:'text/html',body:r.request().url().startsWith('https://focusflow.test/')?HTML:'<!doctype html><title>Fixture</title>'}));

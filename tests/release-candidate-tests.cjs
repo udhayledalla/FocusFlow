@@ -95,8 +95,8 @@ async function test(name, execute) {
    await page.locator('#' + id + 'Page').waitFor({ state: 'visible' });
    for (const selector of selectors) assert.equal(await page.locator(selector).count(), 1, id + ' ' + selector);
   }
-  assert.equal(await page.locator('#settingsPage .q-version').textContent(), 'V5.19');
-  assert.match(await page.locator('#l15Version').innerText(), /5\.19.*Batch 26.*release candidate/);
+  assert.equal(await page.locator('#settingsPage .q-version').textContent(), 'V5.20');
+  assert.match(await page.locator('#l15Version').innerText(), /5\.20.*Local-first workspace/);
  });
 
  await test('Synthetic beta onboarding, reviewed backup restore and manual feedback download', async page => {

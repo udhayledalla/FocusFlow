@@ -1,4 +1,4 @@
-/* V5.19 workflow checks. Browser contexts and records are disposable. */
+/* V5.20 workflow checks. Browser contexts and records are disposable. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'test-results');
-const html = fs.readFileSync(path.join(root, 'focusflow_v5_19.html'));
+const html = fs.readFileSync(path.join(root, 'focusflow_v5_20.html'));
 const day = '2026-12-07';
 const useWebKit = process.argv.includes('--webkit');
 const tasks = [

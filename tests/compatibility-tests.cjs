@@ -1,6 +1,6 @@
 /* Focused Firefox compatibility workflows; Chromium has the full regression suites. */
 const {firefox,webkit}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const ROOT=path.resolve(__dirname,'..'),OUT=process.env.FOCUSFLOW_TEST_OUT||path.join(ROOT,'test-results'),FILE=path.join(ROOT,'focusflow_v5_19.html'),HTML=fs.readFileSync(FILE,'utf8'),NOW=new Date('2026-11-21T03:30:00Z'),DAY='2026-11-21';fs.mkdirSync(OUT,{recursive:true});
+const ROOT=path.resolve(__dirname,'..'),OUT=process.env.FOCUSFLOW_TEST_OUT||path.join(ROOT,'test-results'),FILE=path.join(ROOT,'focusflow_v5_20.html'),HTML=fs.readFileSync(FILE,'utf8'),NOW=new Date('2026-11-21T03:30:00Z'),DAY='2026-11-21';fs.mkdirSync(OUT,{recursive:true});
 const results=[],contexts=new Set(),NAME=(process.env.FOCUSFLOW_ENGINE==='webkit'||process.argv.includes('--engine=webkit'))?'WebKit':'Firefox',engine=NAME==='WebKit'?webkit:firefox,reportFile=NAME==='WebKit'?'webkit-compatibility-results.json':'compatibility-results.json';let browser;
 const task=(id,title,extra={})=>({id,title,date:DAY,time:'',duration:30,priority:'normal',done:false,...extra});
 // The task-only case fixes Date while keeping animation frames available to pointer checks.

@@ -9,7 +9,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const app = path.join(root, 'focusflow_v5_19.html');
+const app = path.join(root, 'focusflow_v5_20.html');
 const html = fs.readFileSync(app);
 const neutral = '<!doctype html><title>Local launch test</title><p>Synthetic browser fixture</p>';
 const policyFile = '/etc/chromium/policies/managed/urls.json';

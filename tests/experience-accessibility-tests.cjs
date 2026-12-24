@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results'),HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_19.html'),'utf8'),axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
+const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results'),HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_20.html'),'utf8'),axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']}),results=[],errors=[];
  for(const width of [390,768,1440])for(const theme of ['light','dark']){
   const ctx=await browser.newContext({viewport:{width,height:1000},timezoneId:'Asia/Kolkata',reducedMotion:'reduce'});ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));await ctx.route('**/*',r=>r.fulfill({contentType:'text/html',body:HTML}));const p=await ctx.newPage();await p.goto('https://focusflow.test/app');await p.waitForFunction(()=>window.FF?.ready);await p.evaluate(t=>applyGlobalTheme(t),theme);await p.evaluate(require('node:fs').readFileSync(axePath,'utf8'));

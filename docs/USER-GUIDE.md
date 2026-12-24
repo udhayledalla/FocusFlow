@@ -1,6 +1,6 @@
 New to FocusFlow? [Open the getting-started guide](GETTING-STARTED.md) for local launch, your first task, optional examples and a first backup.
 
-# Using FocusFlow V5.19
+# Using FocusFlow V5.20
 
 ## Find a screen
 
@@ -15,7 +15,7 @@ New to FocusFlow? [Open the getting-started guide](GETTING-STARTED.md) for local
 | Progress | Compare periods or read the habit report. Reports use saved, recorded activity. |
 | Study | Enable Student workspace mode to open subjects, exams, revision and study planning. |
 | Settings | Find Data & recovery, reminders, setup, workspace mode, and Beta feedback and privacy. |
-| FocusFlow AI | Local summaries remain available. Live replies require a separately configured private service. |
+| Assistant (FocusFlow AI in private builds) | Local summaries remain available. Live replies require a separately configured private service. |
 | About | From Settings expand About FocusFlow and choose Open About FocusFlow, or use Help → About and privacy. |
 
 ## Task links, calendar events and the habit archive
@@ -116,7 +116,7 @@ Local day planning and saved-record insights work without AI. Live AI requires a
 
 Open Help on any page for context and keyboard shortcuts. Ctrl/Cmd+K opens search; Q opens quick actions; Escape closes dialogs. Letter shortcuts pause in text fields/dialogs and can be disabled. About and privacy opens a full feature/privacy/requirements page. The feedback form previews and downloads your voluntary report; nothing is submitted automatically. Choose a sharing channel yourself and omit secrets or private record details.
 
-## V5.19 shortcuts through the workspace
+## V5.20 shortcuts through the workspace
 
 - In Tasks, **Quick capture to Inbox** accepts a title and keeps the field ready for another task. Use **New task** when you already know the date, time or prerequisites. In selection mode, **Add a tag** applies to the displayed selection through one guarded save.
 - The dashboard shows each Top 3 item in order, including whether it is complete, next or waiting on a prerequisite. A saved date remains in place. The adjacent figures separate task completion, scheduled habit check-ins and focus minutes.
@@ -124,6 +124,8 @@ Open Help on any page for context and keyboard shortcuts. Ctrl/Cmd+K opens searc
 - The calendar date jump preserves the current view. Study availability reserves saved timed events and tasks across subjects. Clicking a free slot pre-fills a study block that fits and opens the editor for review. Study reports can move between weekly or monthly periods.
 - **Fill standard presets** changes only the form. Select **Save preset buttons** to apply them. The current countdown continues independently.
 
-## V5.19 planning
+## V5.20 planning
+
+In the hosted demo, open **Assistant** and choose **Plan a study block**. Enter a topic and a time window for today. The suggested block splits time between recall, checking your notes and a practice question. With record access enabled, timed commitments are excluded. In **Plan today**, enter a specific goal for a single block or leave it blank to plan from saved tasks. Review suggestions before adding anything to Planner.
 
 Use **Local assistant** for a rule-based suggestion you can leave, revise or follow yourself. Use **Tasks → Make room in your day** when you want to preview and deliberately apply a schedule. Timed calendar events and their recurring exceptions reserve occupied time. A newly occupied slot requires a fresh preview.

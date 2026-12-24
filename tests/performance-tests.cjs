@@ -1,6 +1,6 @@
 /* Reproducible synthetic measurement, not a claim about every user's device. */
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const ROOT=path.resolve(__dirname,'..'),file=process.env.FOCUSFLOW_HTML||path.join(ROOT,'focusflow_v5_19.html'),HTML=fs.readFileSync(file,'utf8'),OUT=process.env.FOCUSFLOW_PERF_OUT||path.join(ROOT,'test-results','performance-results.json');
+const ROOT=path.resolve(__dirname,'..'),file=process.env.FOCUSFLOW_HTML||path.join(ROOT,'focusflow_v5_20.html'),HTML=fs.readFileSync(file,'utf8'),OUT=process.env.FOCUSFLOW_PERF_OUT||path.join(ROOT,'test-results','performance-results.json');
 const DAY='2026-11-22',days=Array.from({length:60},(_,i)=>new Date(Date.UTC(2026,10,22-i)).toISOString().slice(0,10));
 const tasks=Array.from({length:1000},(_,i)=>({id:'t'+i,title:'Task '+i,date:days[i%30],time:'10:00',duration:30,priority:'normal',done:false,subjectId:'math',description:'Synthetic benchmark'}));
 const habits=Array.from({length:80},(_,i)=>({id:'h'+i,name:'Habit '+i,category:'Study',schedule:'daily',weekdays:[0,1,2,3,4,5,6],createdDate:days.at(-1),history:Object.fromEntries(days.filter((_,j)=>(i+j)%3!==0).map(d=>[d,true])),skipped:{},journal:{}}));

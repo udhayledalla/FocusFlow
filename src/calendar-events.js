@@ -74,6 +74,14 @@
  };
  E.open=(original,day=v5Selected,whole=false)=>{
   const expected=original?FF.clone(original):null,scope=$('eventScope'),form=$('eventForm'),error=$('eventError');
+  const updateRepeat=()=>{
+   const one=single(), repeat=field('eventRepeat');
+   $('eventEnd').disabled=one||repeat==='none';
+   $('eventScopeHint').textContent=one?'Only this date changes. The rest of the series stays as scheduled.':
+    repeat==='none'?'One event on the selected date.':
+    'Repeats '+repeat+' from '+field('eventDate')+(field('eventEnd')?' through '+field('eventEnd'):' with no end date')+'.'+(expected?' Changes apply to the series.':'');
+  };
+  for(const id of ['eventRepeat','eventDate','eventEnd'])$(id).onchange=updateRepeat;
   const single=()=>!!expected&&expected.repeat!=='none'&&scope.value==='single';
   const field=id=>$(id).value,slot=()=>({title:field('eventName').trim(),time:$('eventAllDay').checked?'':field('eventTime'),duration:$('eventAllDay').checked?0:Number(field('eventDuration'))});
   const syncTime=()=>{const all=$('eventAllDay').checked;for(const id of ['eventTime','eventDuration']){$(id).disabled=all;$(id).required=!all}};
@@ -82,6 +90,7 @@
    $('eventName').value=s.title;$('eventAllDay').checked=!s.time;$('eventTime').value=s.time||'09:00';$('eventDuration').value=s.duration||30;syncTime();
    $('eventDate').value=one?day:(expected?.start||day);$('eventRepeat').value=expected?.repeat||'none';$('eventEnd').value=expected?.end||'';$('eventLead').value=expected?.lead??'';
    for(const id of ['eventDate','eventRepeat','eventEnd','eventLead'])$(id).disabled=one;
+   updateRepeat();
    $('eventDelete').hidden=!expected;$('eventDelete').textContent=one?'Skip this occurrence':expected?.repeat!=='none'?'Delete series':'Delete event';error.textContent='';
   };
   scope.parentElement.hidden=!expected||expected.repeat==='none';scope.value=!whole&&expected?.repeat!=='none'?'single':'series';scope.onchange=fill;$('eventAllDay').onchange=syncTime;
@@ -95,6 +104,7 @@
    try{
     const one=single(),s=slot();if(!s.title)throw Error('Enter an event title.');
     const next=one?{...expected,exceptions:{...expected.exceptions,[day]:s}}:{id:expected?.id||FF.id('event'),...s,start:field('eventDate'),repeat:field('eventRepeat'),end:field('eventRepeat')==='none'?'':field('eventEnd'),exceptions:expected?.exceptions||{},lead:field('eventLead')===''?null:Number(field('eventLead'))};
+    if(!one&&next.end&&next.end<next.start){$('eventEnd').focus();throw Error('Repeat end must be on or after the first event.')}
     FF.validEntry(key,JSON.stringify([next]));if(s.time)FF.student.localStamp(one?day:next.start,s.time);
     const first=one?day:next.repeat!=='none'&&next.start<v5Today()?v5Today():next.start,conflict=E.conflict(next,first,one);
     if(conflict)FF.confirm('Keep overlapping event?',conflict+' overlaps this time. Confirm to keep both.',()=>commit(next));else commit(next);
@@ -105,7 +115,7 @@
  E.setup=()=>{
   const section=v5Cell('section','card b19-agenda');section.innerHTML='<h3 id="eventAgendaTitle">Events</h3><button class="v5-small-btn" id="eventNew" type="button">Add event</button><label class="q-field">Filter this day’s events<input type="search" id="eventFilter"></label><ul class="b19-list" id="eventList"></ul>';
   (document.querySelector('.ff3-inspector')||$('calendarPage')).append(section);$('eventFilter').oninput=()=>E.agenda(v5Selected);E.agenda(v5Selected);
-  FF.student.modal('eventModal','Calendar event','<form id="eventForm"><label class="q-field">Edit scope<select id="eventScope"><option value="single">This occurrence</option><option value="series">Entire event</option></select></label><label class="q-field">Event title<input required maxlength="300" id="eventName"></label><label class="q-field">Start date<input type="date" id="eventDate" required></label><label><input type="checkbox" id="eventAllDay"> All day</label><div class="q-filters"><label>Start time<input type="time" id="eventTime"></label><label>Minutes<input type="number" min="1" max="1440" id="eventDuration"></label></div><label class="q-field">Repeat<select id="eventRepeat"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label class="q-field">Repeat until (optional)<input type="date" id="eventEnd"></label><label class="q-field">Reminder in minutes before start (optional)<input type="number" min="0" max="1440" id="eventLead"></label><p class="product-muted">Enable event reminders in Settings. FocusFlow must be open. Conflict checks cover the next 90 days of a series.</p><p id="eventError" role="alert"></p><div class="modal-actions"><button type="button" id="eventDelete">Delete event</button><button type="button" class="cancel" id="eventClose">Cancel</button><button type="submit" class="save">Save event</button></div></form>');
+  FF.student.modal('eventModal','Calendar event','<form id="eventForm"><p id="eventScopeHint" role="status" class="product-muted"></p><label class="q-field">Edit scope<select id="eventScope"><option value="single">This occurrence</option><option value="series">Entire event</option></select></label><label class="q-field">Event title<input required maxlength="300" id="eventName"></label><label class="q-field">Start date<input type="date" id="eventDate" required></label><label><input type="checkbox" id="eventAllDay"> All day</label><div class="q-filters"><label>Start time<input type="time" id="eventTime"></label><label>Minutes<input type="number" min="1" max="1440" id="eventDuration"></label></div><label class="q-field">Repeat<select id="eventRepeat"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label class="q-field">Repeat until (optional)<input type="date" id="eventEnd"></label><label class="q-field">Reminder in minutes before start (optional)<input type="number" min="0" max="1440" id="eventLead"></label><p class="product-muted">Enable event reminders in Settings. FocusFlow must be open. Conflict checks cover the next 90 days of a series.</p><p id="eventError" role="alert"></p><div class="modal-actions"><button type="button" id="eventDelete">Delete event</button><button type="button" class="cancel" id="eventClose">Cancel</button><button type="submit" class="save">Save event</button></div></form>');
   $('eventClose').onclick=()=>FF.closeDialog('eventModal');
  };
 })();

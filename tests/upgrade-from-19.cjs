@@ -7,6 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 const previousReleases = {
+ 26: {version:'5.19', filename:'focusflow_v5_19.html', sha:'d17e376b895f3148bcc7ee35023d7dce928712df5edb6af64109cacaa8f8c495'},
  25: {version:'5.18', filename:'focusflow_v5_18.html', sha:'4ce11883bd7e14ceec68d4ccd868b2e8b0bda98efac35fb71d617df5cfe4cace'},
  24: {version:'5.17', filename:'focusflow_v5_17.html', sha:'336916691a2e982f7f49b86afdf281aabdd4aa9a5a12bf1b8551d521d425c5a6'},
  23: {version:'5.16', filename:'focusflow_v5_16.html', sha:'e481c9807134364b3ae5c031a622457beb4eb8bf1e8df701489aeca85fd197b3'},
@@ -17,9 +18,9 @@ const previousReleases = {
 };
 const priorBatch = Number(process.env.FOCUSFLOW_BASELINE_BATCH || 19);
 const release = previousReleases[priorBatch];
-assert(release, 'Choose preserved Batch 19 through 23');
+assert(release, 'Choose preserved Batch 19 through 26');
 const prior = fs.readFileSync(process.argv[2] || path.resolve(root,'../focusflow-batch-'+priorBatch,release.filename),'utf8');
-const current = fs.readFileSync(path.join(root,'focusflow_v5_19.html'),'utf8');
+const current = fs.readFileSync(path.join(root,'focusflow_v5_20.html'),'utf8');
 assert.equal(sha(prior),release.sha);
 const keys=['focusflowCalendarEvents','focusflowV5Tasks','focusflowHabits','focusflowV5FocusLog','focusflowPreferences'];
 const read=page=>page.evaluate(keys=>Object.fromEntries(keys.map(key=>[key,JSON.parse(localStorage.getItem(key))])),keys);
@@ -45,9 +46,9 @@ const ready=page=>page.waitForFunction(()=>window.FF?.ready);
   const priorBackup=await save(page);
   await page.reload();await ready(page);const before=await read(page);
   served=current;await page.reload();await ready(page);
-  assert.equal(await page.evaluate(()=>FF.version),'5.19');assert.deepEqual(await read(page),before);
+  assert.equal(await page.evaluate(()=>FF.version),'5.20');assert.deepEqual(await read(page),before);
   tests.push({name:'Batch '+priorBatch+' upgrade preserves events and exceptions, links, archived habits, history, focus and settings',pass:true});
-  const candidateBackup=await save(page);assert.equal(candidateBackup.version,'5.19');assert.equal(candidateBackup.schemaVersion,priorBackup.schemaVersion);
+  const candidateBackup=await save(page);assert.equal(candidateBackup.version,'5.20');assert.equal(candidateBackup.schemaVersion,priorBackup.schemaVersion);
   const old=await rollback.newPage();await old.goto('https://rollback.test/');await ready(old);
   for(const backup of [priorBackup,candidateBackup]){
    await Promise.all([old.waitForEvent('load'),old.evaluate(data=>FF.restoreBackup(FF.validateBackup(data)),backup)]);await ready(old);
@@ -63,7 +64,7 @@ const ready=page=>page.waitForFunction(()=>window.FF?.ready);
     try{FF.validateBackup(backup);return false}catch{return true}
    },diagnostic),true);
    assert.deepEqual(await read(old),snapshot);
-   tests.push({name:'V'+release.version+' rejects an incomplete V5.19 diagnostic without changing records',pass:true});
+   tests.push({name:'V'+release.version+' rejects an incomplete V5.20 diagnostic without changing records',pass:true});
   }
   const report={artifactSha256:sha(current),baselineSha256:sha(prior),tests,passed:tests.length,failed:0};
   fs.writeFileSync(path.join(root,'test-results','upgrade-from-'+priorBatch+'-results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

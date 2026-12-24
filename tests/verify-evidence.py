@@ -6,7 +6,7 @@ import json
 root = Path(__file__).resolve().parents[1]
 out = root / "test-results"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-app_sha = sha(root / "focusflow_v5_19.html")
+app_sha = sha(root / "focusflow_v5_20.html")
 backend_sha = sha(root / "backend/server.mjs")
 
 workflows = {

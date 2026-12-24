@@ -2,7 +2,7 @@
 from pathlib import Path
 import tempfile, subprocess, hashlib, json, shutil
 root = Path(__file__).resolve().parents[1]
-source = root / 'focusflow_v5_19.html'
+source = root / 'focusflow_v5_20.html'
 raw = source.read_bytes()
 tests = []
 with tempfile.TemporaryDirectory(prefix='focusflow-static-test-') as temp:
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix='focusflow-beta-build-') as temp:
     tests.append({'name':'Existing beta build refuses overwrite and preserves every artifact byte','pass':True})
     clone=Path(temp)/'verify-copy';(clone/'scripts').mkdir(parents=True)
     (clone/'scripts/verify-production.py').write_bytes((root/'scripts/verify-production.py').read_bytes())
-    (clone/'focusflow_v5_19.html').write_bytes(raw)
+    (clone/'focusflow_v5_20.html').write_bytes(raw)
     (clone/'netlify.toml').write_bytes((root/'netlify.toml').read_bytes())
     shutil.copytree(root/'deployment',clone/'deployment')
     shutil.copytree(target,clone/'production')

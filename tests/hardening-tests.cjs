@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const baseline = process.argv[2];
-const file = baseline || path.join(root, 'focusflow_v5_19.html');
+const file = baseline || path.join(root, 'focusflow_v5_20.html');
 const html = fs.readFileSync(file);
 const origin = 'https://hardening.focusflow.test';
 const day = '2026-12-06';

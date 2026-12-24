@@ -4,7 +4,7 @@ const http = require('node:http'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const digest = file => crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
-const report = {artifactSha256:digest('focusflow_v5_19.html'),backendSha256:digest('backend/server.mjs'),tests:[]};
+const report = {artifactSha256:digest('focusflow_v5_20.html'),backendSha256:digest('backend/server.mjs'),tests:[]};
 (async () => {
  const {createHandler} = await import('../backend/server.mjs');
  const server=http.createServer();

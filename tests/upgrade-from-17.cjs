@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'..');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function check(){
  const baseline=fs.readFileSync(process.argv[2],'utf8');
- const current=fs.readFileSync(path.join(root,'focusflow_v5_19.html'),'utf8');
+ const current=fs.readFileSync(path.join(root,'focusflow_v5_20.html'),'utf8');
  assert.equal(sha(baseline),'0f45a236f6ae9f1c88769836695df73a2eaac89507402397cb0e806145fc2111');
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
  try{
@@ -35,9 +35,9 @@ async function check(){
   await p.reload();await p.waitForFunction(()=>window.FF?.ready);
   const before=await snapshot();
   html=current;await p.reload();await p.waitForFunction(()=>window.FF?.ready);
-  assert.equal(await p.evaluate(()=>FF.version),'5.19');assert.deepEqual(await snapshot(),before);
+  assert.equal(await p.evaluate(()=>FF.version),'5.20');assert.deepEqual(await snapshot(),before);
   assert(await p.evaluate(b=>{const d=FF.validateBackup(b);return JSON.parse(d.focusflowV5Tasks).some(t=>t.id==='old-task'&&t.extension.keep)},backup));
-  const report={artifactSha256:sha(current),baselineSha256:sha(baseline),passed:1,failed:0,scope:'Real V5.10 and V5.19 app bytes on one synthetic origin. Compared four persisted collections and validated the V5.10 export.'};
+  const report={artifactSha256:sha(current),baselineSha256:sha(baseline),passed:1,failed:0,scope:'Real V5.10 and V5.20 app bytes on one synthetic origin. Compared four persisted collections and validated the V5.10 export.'};
   fs.writeFileSync(path.join(root,'test-results','upgrade-from-17-results.json'),JSON.stringify(report,null,2));
   console.log(report);
  }finally{await browser.close()}

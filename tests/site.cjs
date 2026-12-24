@@ -149,6 +149,9 @@ async function checkFiles(base) {
   assert.match(await page.locator('#s16Status').innerText(),/Availability information loaded/);
   console.log('PASS new workspace, first task, calendar, running timer, persistence and service check');
   await page.locator('.nav button[data-page="assistant"]').click();
+  assert.equal(await page.evaluate(()=>FF.version),'5.20');
+  assert.equal(await page.locator('.a13-chat').isVisible(),false);
+  assert.match(await page.locator('.a13-head').innerText(),/Live AI is off/);
   assert(await page.locator('#a13Send').isDisabled());
   assert(await page.locator('#a13ConsentSend').isDisabled());
   assert(await page.evaluate(() => {try {FF.ai.endpoint();return false;} catch {return true;}}));

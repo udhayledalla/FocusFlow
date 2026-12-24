@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(process.env.FOCUSFLOW_HTML || path.join(root, 'focusflow_v5_19.html'));
+const html = fs.readFileSync(process.env.FOCUSFLOW_HTML || path.join(root, 'focusflow_v5_20.html'));
 const out = process.env.FOCUSFLOW_TEST_OUT || path.join(root, 'test-results');
 const engine = process.argv.includes('--webkit') ? 'webkit' : process.argv.includes('--firefox') ? 'firefox' : 'chromium';
 const enginePath = engine === 'chromium' ? process.env.CHROMIUM_PATH || '/usr/bin/chromium' : process.env.FOCUSFLOW_ENGINE_PATH;

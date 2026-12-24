@@ -4,7 +4,7 @@
 
 Open the project portfolio and choose **Try the demo**. Running your own copy? Follow the [local launch steps](../README.md#run-locally) and use [the demo](http://127.0.0.1:8765/app/). Keep using the same web address and browser profile. For a trial, use example content in a fresh profile.
 
-The optional [welcome page](http://127.0.0.1:8765/app/welcome.html) is a short introduction when running locally. The separate, generated `focusflow_v5_19.html` works in browsers that support local files. Local file storage and permissions can vary.
+The optional [welcome page](http://127.0.0.1:8765/app/welcome.html) is a short introduction when running locally. The separate, generated `focusflow_v5_20.html` works in browsers that support local files. Local file storage and permissions can vary.
 
 ## Try one useful action
 

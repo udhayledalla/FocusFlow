@@ -74,7 +74,9 @@
   }catch(e){badge.textContent='Live service unavailable · local tools available';A.status(e.message,true)}
   finally{button.disabled=false}
  };
- A.render=()=>{A.renderFacts();FF.localAssistant.clear?.()};
+ A.render=()=>{
+  $('a13LocalStudy').textContent=FF.student.enabled?'Open study tools':'Set up study tools';
+  A.renderFacts();FF.localAssistant.clear?.()};
  A.setup=()=>{
   A.generation=FFStorage.generation;try{const raw=sessionStorage.getItem(cacheKey);if(raw){const x=FF.parseBackupText(raw);if(!A.historyValid(x))throw Error();A.messages=x.messages;A.draft=x.draft;A.generation=x.generation;A.cacheFingerprint=raw}}catch{try{A.cacheIssue=sessionStorage.getItem(cacheKey)}catch{}}
   ffNavItems.assistant=['sparkles','FocusFlow AI'];ffIconPaths.sparkles='<path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/><path d="M20 3v4m-2-2h4"/>';
@@ -86,7 +88,10 @@
   FF.localAssistant.setup(page.querySelector('.a13-layout'));
   A.settings();$('a13Prompt').value=A.draft;A.renderChat();A.renderFacts();if(A.cacheIssue!==null)A.status('Unreadable conversation bytes are retained. Export chat for recovery, then clear this conversation.',true);else if(A.generation!==FFStorage.generation)A.status('Older-workspace conversation: copy/export only. Clear it to start in this workspace.',true);
   for(const prompt of ['Help me organise a realistic day.','Break a large goal into small tasks.','Plan revision using topics I provide.','Help me build a sustainable habit.']){const b=ffButton(prompt,()=>{$('a13Prompt').value=prompt;A.draft=prompt;A.persist();$('a13Prompt').focus()});$('a13Prompts').append(b)}
-  $('a13OpenSettings').onclick=()=>{showPage('settings');$('a13Settings').scrollIntoView({block:'start'});$('a13Endpoint').focus()};$('a13Export').onclick=A.export;$('a13Clear').onclick=A.clear;$('a13Check').onclick=A.check;$('a13LocalPlan').onclick=()=>{showPage('tasks');$('sPlanForm').scrollIntoView({block:'start'});$('sPlanDate').focus()};$('a13LocalStudy').onclick=()=>showPage(FF.student.enabled?'study':'settings');$('a13Composer').onsubmit=e=>{e.preventDefault();A.prepare()};FF.dialogs.register('a13ConsentModal',()=>{A.pending=null;FF.closeDialog('a13ConsentModal')});$('a13ConsentCancel').onclick=()=>{A.pending=null;FF.closeDialog('a13ConsentModal')};$('a13ConsentSend').onclick=A.send;$('a19Retry').onclick=A.prepare;$('a13Cancel').onclick=A.cancel;
+  $('a13OpenSettings').onclick=()=>{showPage('settings');$('a13Settings').scrollIntoView({block:'start'});$('a13Endpoint').focus()};$('a13Export').onclick=A.export;$('a13Clear').onclick=A.clear;$('a13Check').onclick=A.check;$('a13LocalPlan').onclick=()=>{showPage('tasks');$('sPlanForm').scrollIntoView({block:'start'});$('sPlanDate').focus()};$('a13LocalStudy').onclick=()=>{
+   if(FF.student.enabled)showPage('study');
+   else {showPage('settings');$('stEnabled').focus()}
+  };$('a13Composer').onsubmit=e=>{e.preventDefault();A.prepare()};FF.dialogs.register('a13ConsentModal',()=>{A.pending=null;FF.closeDialog('a13ConsentModal')});$('a13ConsentCancel').onclick=()=>{A.pending=null;FF.closeDialog('a13ConsentModal')};$('a13ConsentSend').onclick=A.send;$('a19Retry').onclick=A.prepare;$('a13Cancel').onclick=A.cancel;
   let debounce=null;$('a13Prompt').oninput=()=>{A.draft=$('a13Prompt').value;clearTimeout(debounce);debounce=setTimeout(A.persist,500)};window.addEventListener('pagehide',()=>{clearTimeout(debounce);A.persist()});
   $('a13SettingsForm').onsubmit=e=>{e.preventDefault();const scopes=Object.fromEntries(['tasks','habits','focus','subjects','history'].map(s=>[s,$('a13Scope-'+s).checked]));if(FF.savePreferences({ai13:{endpoint:'/api/assistant',scopes}}))$('a13SettingsStatus').textContent='Sharing preferences saved. Each request still needs confirmation.';else $('a13SettingsStatus').textContent='Not saved. Review the storage warning.'};
   window.addEventListener('storage',e=>{if(e.key==='focusflowDataGeneration'||e.key===null)A.cancel();if(e.key==='focusflowPreferences')A.settings()});

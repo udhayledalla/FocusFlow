@@ -8,7 +8,7 @@ import tomllib
 
 root = Path(__file__).resolve().parents[1]
 public = root / 'production'
-app = (root / 'focusflow_v5_19.html').read_bytes()
+app = (root / 'focusflow_v5_20.html').read_bytes()
 capabilities = {'version': 1, 'mode': 'local', 'accounts': False, 'sync': False, 'subscriptions': False}
 expected = {
     'index.html': app,

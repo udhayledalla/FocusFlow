@@ -2,7 +2,7 @@
 const {chromium,webkit}=require('playwright');
 const webkitRun=process.argv.includes('--webkit');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),out=process.env.FOCUSFLOW_TEST_OUT||path.join(root,'test-results'),html=fs.readFileSync(path.join(root,'focusflow_v5_19.html'),'utf8');
+const root=path.resolve(__dirname,'..'),out=process.env.FOCUSFLOW_TEST_OUT||path.join(root,'test-results'),html=fs.readFileSync(path.join(root,'focusflow_v5_20.html'),'utf8');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex'),report={artifactSha256:sha(html),tests:[],layouts:[],measurements:{}};
 const fixture=['Write','Read','Check','Guide'].map(title=>({id:title,title,date:'',time:'',duration:30,priority:'normal',done:false}));
 const base={focusflowV5Tasks:fixture,focusflowHabits:[{id:'habit',name:'Read daily',schedule:'daily',history:{'2026-12-01':true},skipped:{},journal:{'2026-12-01':'Synthetic journal'}}],focusflowPreferences:{studentMode:true}};

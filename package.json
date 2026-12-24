@@ -1,7 +1,7 @@
 {
   "name": "focusflow",
   "private": true,
-  "version": "5.19.0",
+  "version": "5.20.0",
   "description": "A local-first student planner with a browser demo and project portfolio.",
   "scripts": {
     "build": "python3 scripts/build-site.py",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an import-ready FocusFlow V5.19 backup of invented records."""
+"""Generate an import-ready FocusFlow V5.20 backup of invented records."""
 from argparse import ArgumentParser
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -74,7 +74,7 @@ def fixture(today):
             'focusflowRevisionTopics': topics, 'focusflowPreferences': settings,
         }.items()
     }
-    return {'app': 'FocusFlow', 'version': '5.19', 'format': 1, 'schemaVersion': 2, 'kind': 'backup',
+    return {'app': 'FocusFlow', 'version': '5.20', 'format': 1, 'schemaVersion': 2, 'kind': 'backup',
             'exportedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
             'manifest': {'keys': sorted(data)}, 'data': data}
 

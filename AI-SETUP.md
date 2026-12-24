@@ -1,6 +1,6 @@
-# Using the V5.19 assistant
+# Using the V5.20 assistant
 
-**Start offline.** Open **FocusFlow AI → Local assistant**, choose a topic and enter your available hours. For a large goal, enter what you want to finish. Select **Get local guidance**. This uses rules on your device and works without internet, a key or payment. Enable the local-records checkbox only if you want personalized suggestions. Clearing it removes the previous local result. It never enables provider sharing. These read-only suggestions are separate from the live conversation and its export.
+**Start offline.** Open **Assistant** in the demo or **FocusFlow AI** in the standalone app. Under **Local assistant**, choose a topic. Time-based requests use today’s available hours. For a large goal, enter what you want to finish. Select **Get local guidance**. This uses rules on your device and works without internet, a key or payment. Enable the local-records checkbox only if you want personalized suggestions. Clearing it removes the previous local result. It never enables provider sharing. These read-only suggestions are separate from the live conversation and its export.
 
 **For an optional live conversation**, use the backend-served address below. Double-clicking the HTML or serving the static folder provides no AI API. Checking the connection makes a same-origin status request and displays the configured model. A configured key alone cannot establish provider access. Review the exact request before sending. Once a valid response is received, the UI can identify the responding model for this tab. Provider billing and account access remain the owner's responsibility.
 

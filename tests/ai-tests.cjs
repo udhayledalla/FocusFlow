@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'test-results');fs.mkdirSync(OUT,{recursive:true});
-const HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_19.html'),'utf8'),NOW=new Date('2026-11-21T03:30:00Z'),DAY='2026-11-21';
+const HTML=fs.readFileSync(path.join(ROOT,'focusflow_v5_20.html'),'utf8'),NOW=new Date('2026-11-21T03:30:00Z'),DAY='2026-11-21';
 const results=[],openContexts=new Set();let browser;
 const allDays=[0,1,2,3,4,5,6];
 const habit=(id,name,extra={})=>({id,name,category:'Study',schedule:'daily',weekdays:allDays,createdDate:'2026-11-01',history:{},skipped:{},journal:{},...extra});

@@ -111,7 +111,7 @@ function updatePomodoroDisplay() {
     if (status) {
         status.textContent = pomRunning
             ? (pomMode === "study" ? "You're in the zone. Keep going!" : "Take a breath. You've earned it.")
-            : (pomRemaining === 0 ? "Session complete" : "Ready when you are");
+            : (pomRemaining === 0 ? "Session complete" : pomRemaining < pomDuration ? "Paused · time remaining" : "Ready when you are");
     }
 
     if (ring) {
@@ -121,7 +121,11 @@ function updatePomodoroDisplay() {
 
     updateTimerDisplay();FF.timerUI?.sync();ffDashboardTimerLabel();FF.renderTimerContext?.();
     const startButton = document.getElementById("pomodoroStartBtn");
-    if (startButton) startButton.textContent = pomRunning ? "Pause timer" : "Start timer";
+    if (startButton) {
+        const next = pomRunning ? "Pause timer" : pomRemaining === 0 ? "Start next session" : pomRemaining < pomDuration ? "Resume timer" : "Start timer";
+        if (startButton.textContent !== next) startButton.textContent = next;
+        ring.dataset.running = String(pomRunning);
+    }
 }
 
 
@@ -489,7 +493,8 @@ function ffOverview(){
  const box=document.getElementById('ffOverview');if(!box)return;box.replaceChildren();const h=v5Cell('div','ff-head');h.append(v5Cell('h2','','Your week, at a glance'),ffButton('+ Plan a task',()=>{v5Selected=v5Today();openTaskEditor()}));box.append(h);
  const start=v5Parse(v5Today());start.setDate(start.getDate()-6);const dates=ffDates(start,7),tasks=dates.flatMap(FF.tasksOn);const minutes=dates.map(d=>(FF.index().focusMinutes.get(d)||0));let due=0,done=0;habits.forEach(h=>{const p=FF.habitProgress(h,dates[0],dates.at(-1));due+=p.due;done+=p.done});const rate=due?Math.round(done/due*100):0;
  const m=v5Cell('div','ff-metrics');m.append(ffMetric('Focus time',(minutes.reduce((a,b)=>a+b,0)/60).toFixed(1)+'h','Completed sessions · last 7 days'),ffMetric('Tasks complete',tasks.filter(t=>t.done).length+'/'+tasks.length,'Tasks scheduled in last 7 days'),ffMetric('Habit consistency',rate+'%',done+' of '+due+' scheduled check-ins'),ffMetric('Active days',dates.filter((d,i)=>minutes[i]>0||habits.some(h=>h.history[d])||tasks.some(t=>t.date===d&&t.done)).length+'/7','Habits, tasks or focus recorded'));box.append(m);
- const two=v5Cell('div','ff-two'),trend=v5Cell('div');trend.append(v5Cell('h3','','Daily focus minutes'));const bars=v5Cell('div','ff-bars'),max=Math.max(30,...minutes);dates.forEach((d,i)=>{const bar=v5Cell('div','ff-bar');bar.append(v5Cell('span','',minutes[i]+'m'));const col=v5Cell('i');col.style.height=(minutes[i]/max*120)+'px';bar.append(col,v5Cell('span','',v5Parse(d).toLocaleDateString(undefined,{weekday:'short'})));bars.append(bar)});trend.append(bars);const aside=v5Cell('div');aside.append(v5Cell('h3','','Habit balance'));const ring=v5Cell('div','ff-ring');ring.style.setProperty('--fill',rate+'%');ring.append(v5Cell('b','',rate+'%'));aside.append(ring);two.append(trend,aside);box.append(two);
+ const two=v5Cell('div','ff-two'),trend=v5Cell('div');trend.append(v5Cell('h3','','Daily focus minutes'));const bars=v5Cell('div','ff-bars'),max=Math.max(30,...minutes);dates.forEach((d,i)=>{const bar=v5Cell('div','ff-bar');bar.append(v5Cell('span','',minutes[i]+'m'));if(d===v5Today())bar.classList.add('current');
+ const col=v5Cell('i');col.style.height=(minutes[i]/max*120)+'px';bar.append(col,v5Cell('span','',v5Parse(d).toLocaleDateString(undefined,{weekday:'short'})));bars.append(bar)});trend.append(bars);const aside=v5Cell('div');aside.append(v5Cell('h3','','Habit balance'));const ring=v5Cell('div','ff-ring');ring.style.setProperty('--fill',rate+'%');ring.append(v5Cell('b','',rate+'%'));aside.append(ring);two.append(trend,aside);box.append(two);
  const overdue=v5Tasks.filter(t=>!t.done&&t.date&&t.date<v5Today());const insight=v5Cell('div','ff-insight',overdue.length?overdue.length+' overdue tasks. Review one and choose a realistic new date.':'No overdue tasks. Leave room in your plan for breaks.');if(overdue.length)insight.append(ffButton('Review oldest',()=>openTaskEditor(overdue.sort((a,b)=>a.date.localeCompare(b.date))[0].id)));box.append(insight);
  const upcoming=v5Tasks.filter(t=>!t.done&&t.date>=v5Today()).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99'))).slice(0,3);upcoming.forEach(t=>box.append(ffButton(t.date+' · '+(t.time||'Any time')+' · '+t.title,()=>openTaskEditor(t.id))));
 FF.experience?.renderWeek(box);
@@ -606,11 +611,31 @@ function ffBatch2Refresh() {
  const today=v5Today(),scheduled=habits.filter(h=>FF.isHabitDue(h,today)),tasks=FF.tasksOn(today),pending=tasks.filter(t=>!t.done);
  const completedMinutes=v5FocusLog.filter(s=>s.date===today).reduce((n,s)=>n+s.minutes,0);
  const meta=document.getElementById('ffDayMeta');
- const metaHtml='<span>'+ffIcon('habits')+'<b>'+scheduled.length+'</b> habits planned</span><span>'+ffIcon('calendar')+'<b>'+tasks.length+'</b> tasks</span><span>'+ffIcon('timer')+'<b>'+completedMinutes+'</b> min focused</span>';if(meta.dataset.signature!==metaHtml){meta.innerHTML=metaHtml;meta.dataset.signature=metaHtml}
+ const metrics=[
+  ['Tasks',tasks.filter(t=>t.done).length,tasks.length],
+  ['Habits',scheduled.filter(h=>h.history?.[today]).length,scheduled.length],
+  ['Focus',Math.round(completedMinutes),FF.preferences?.focusGoal||60]
+ ];
+ const signature=JSON.stringify(metrics);
+ if(meta.dataset.signature!==signature){
+  meta.dataset.signature=signature;
+  meta.replaceChildren();
+  for(const [label,value,total] of metrics){
+   const item=v5Cell('div','snapshot-item');
+   item.append(v5Cell('small','',label),v5Cell('strong','',total?value+' / '+total+(label==='Focus'?' min':''):'None due'));
+   if(total){
+    const meter=v5Cell('progress');
+    meter.max=total;meter.value=Math.min(total,value);
+    meter.setAttribute('aria-label',label+' today');
+    item.append(meter);
+   }
+   meta.append(item);
+  }
+ }
  document.getElementById('ffMeterCaption').textContent=Number(document.getElementById('ffDailyPercent').textContent.replace('%',''))===100?'A little progress, well earned.':'One small step at a time.';
  if(!pending.length&&!(scheduled.length+tasks.length&&scheduled.filter(h=>h.done).length+tasks.filter(t=>t.done).length===scheduled.length+tasks.length)){
-  document.getElementById('ffDailyTitle').textContent='Less noise. More progress.';
-  document.getElementById('ffDailyDescription').textContent='A little intention goes a long way. Make space for your next focused session.';
+  document.getElementById('ffDailyTitle').textContent='What will you work on?';
+  document.getElementById('ffDailyDescription').textContent='Add a task for today or start a focus session.';
  }
  document.querySelectorAll('.nav button').forEach(b=>{const count=b.dataset.page==='habits'?scheduled.filter(h=>!h.done).length:b.dataset.page==='calendar'?pending.length:0;let badge=b.querySelector('.ff-nav-count');if(count){if(!badge){badge=document.createElement('span');badge.className='ff-nav-count';badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=count;b.title=ffNavItems[b.dataset.page][1]+' · '+count+' remaining today'}else{badge?.remove();b.title=ffNavItems[b.dataset.page][1]}});
  ffBatch2TimerStatus();

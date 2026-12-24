@@ -24,7 +24,7 @@ Open the [portfolio](http://127.0.0.1:8765/) and [app](http://127.0.0.1:8765/app
 | `dist/api/foundation` | Static local-mode JSON |
 | `dist/_headers` | Response rules for compatible static hosts |
 | `production/` | Separate five-file compatibility output for the original tests |
-| `focusflow_v5_19.html` | Full standalone build for personal use and the optional private server |
+| `focusflow_v5_20.html` | Full standalone build for personal use and the optional private server |
 
 ## Host on a free plan
 

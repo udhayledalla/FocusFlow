@@ -57,7 +57,24 @@ function moveV5Habit(i,delta){const j=i+delta;if(j<0||j>=habits.length)return;co
 function deleteV5Habit(i){const h=habits[i];if(!h)return;FF.confirm('Delete this habit?','Its completion history, skip days and journal will also be removed. Export a backup first if you want to keep them.',()=>FF.attempt(()=>{const next=FF.json('focusflowHabits',habits).filter(x=>x.id!==h.id);FFStorage.commit({focusflowHabits:JSON.stringify(next)});habits=next;if(FF.habitId===h.id)FF.habitId=null;FF.refresh(['habits'])}))}
 FF.openHabit=id=>{const already=FF.page==='habits';FF.habitId=id;FF.habitDay=v5Today();FF.heatmapFocus=v5Today();showPage('habits');if(already)FF.renderHabitDetail();FF.flushRender?.();document.getElementById('qHabitDetailTitle')?.focus()};
 FF.renderAllHabits=()=>{
- const box=document.getElementById('qAllHabits');if(!box)return;FF.renderHabitFilterOptions?.();box.replaceChildren();const matches=habits.filter(FF.habitMatches);for(const h of matches.slice(0,FF.habitLimit)){const row=v5Cell('div','q-habit-summary'),b=ffButton(h.name,()=>FF.openHabit(h.id));b.classList.add('q-text-button');b.dataset.ffFocusKey='habit-detail:'+h.id;row.append(b,v5Cell('small','',h.category+' · '+(h.schedule==='daily'?'Daily':h.schedule==='weekly'?(h.weeklyGoal||3)+' days per week':h.weekdays.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', '))+(FF.habitPaused(h,v5Today())?' · Paused':h.skipped?.[v5Today()]?' · Skipped today':'')));const rate=FF.habitProgress(h,FF.shift(v5Today(),-29),v5Today()).rate;row.append(v5Cell('span','p-consistency',rate===null?'No closed period yet':rate+'% consistency'));box.append(row)}if(matches.length>FF.habitLimit)box.append(ffButton('Show more habits ('+Math.min(matches.length,FF.habitLimit)+' of '+matches.length+' shown)',()=>{FF.habitLimit+=50;FF.renderAllHabits()}));if(!matches.length){
+ const box=document.getElementById('qAllHabits');if(!box)return;FF.renderHabitFilterOptions?.();box.replaceChildren();const matches=habits.filter(FF.habitMatches);for(const h of matches.slice(0,FF.habitLimit)){const row=v5Cell('div','q-habit-summary'),b=ffButton(h.name,()=>FF.openHabit(h.id));b.classList.add('q-text-button');b.dataset.ffFocusKey='habit-detail:'+h.id;row.append(b,v5Cell('small','',h.category+' · '+(h.schedule==='daily'?'Daily':h.schedule==='weekly'?(h.weeklyGoal||3)+' days per week':h.weekdays.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', '))+(FF.habitPaused(h,v5Today())?' · Paused':h.skipped?.[v5Today()]?' · Skipped today':'')));const rate=FF.habitProgress(h,FF.shift(v5Today(),-29),v5Today()).rate;row.append(v5Cell('span','p-consistency',rate===null?'No closed period yet':rate+'% consistency'));const today=v5Today(),week=FF.habitWeek(h,today);
+  const strip=v5Cell('div','week-strip');
+  let checked=0;
+  for(const date of FF.days(week.start,week.end)){
+   const done=!!h.history?.[date],state=done?'Done':h.skipped?.[date]?'Skipped':v5Scheduled(h,date)?(date<today?'Missed':'Scheduled'):'Rest';
+   if(done)checked++;
+   const cell=v5Cell('span','',v5Parse(date).toLocaleDateString(undefined,{weekday:'narrow'}));
+   cell.dataset.state=state;
+   cell.title=date+' · '+state;
+   cell.setAttribute('aria-hidden','true');
+   if(date===today)cell.classList.add('current');
+   strip.append(cell);
+  }
+  const weekly=FF.rule(h,today).schedule==='weekly';
+  const summary=weekly ? week.done+' of '+week.target+' this week' : checked+' check-in'+(checked===1?'':'s')+' this week';
+  strip.append(v5Cell('small','',summary));
+  row.append(strip);
+  box.append(row)}if(matches.length>FF.habitLimit)box.append(ffButton('Show more habits ('+Math.min(matches.length,FF.habitLimit)+' of '+matches.length+' shown)',()=>{FF.habitLimit+=50;FF.renderAllHabits()}));if(!matches.length){
   const empty=v5Cell('div','ff-empty');
   empty.append(v5Cell('strong','',habits.length?'No habits match these filters.':'Start with one small habit.'));
   empty.append(habits.length?ffButton('Reset habit filters',()=>document.getElementById('sClearHabits').click()):ffButton('Create a habit',()=>openModal()));

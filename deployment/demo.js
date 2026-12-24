@@ -16,6 +16,19 @@
   byId('a13Settings').querySelector('details').style.display = 'none';
   byId('a13Settings').tabIndex = -1;
   byId('a13OpenSettings').onclick = () => { showPage('settings'); byId('a13Settings').focus(); };
+  // The static service cannot send or export a live conversation.
+  const page=byId('assistantPage');
+  page.classList.add('local-only');
+  page.querySelector('.a13-head h1').textContent='Planning assistant';
+  page.querySelector('.p13-kicker').textContent='ON THIS DEVICE';
+  page.querySelector('.a13-head p:last-child').textContent='Live AI is off in this demo. Suggestions never change your records.';
+  page.querySelector('.a13-chat').hidden=true;
+  byId('a13OpenSettings').textContent='Assistant privacy';
+  const assistantLink=document.querySelector('.nav button[data-page="assistant"]');
+  assistantLink.querySelector('.ff-nav-text').textContent='Assistant';
+  assistantLink.title='Local planning assistant';
+  assistantLink.setAttribute('aria-label',assistantLink.title);
+  ffNavItems.assistant[1]='Assistant';
   const about = document.querySelector('.logo');
   const link = document.createElement('a');
   link.href = '../';

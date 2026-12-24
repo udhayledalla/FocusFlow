@@ -1,3 +1,11 @@
+# V5.20
+
+- The dashboard shows tasks, habit check-ins and focus minutes against today's goals. Habit rows include a seven-day strip and a weekly count.
+- The task editor labels start time explicitly. The event editor previews the recurrence and explains when editing just one date.
+- Timer controls distinguish a paused block from a new one. Session history totals follow the current filter.
+- The hosted Assistant offers local rules only. A study block includes timed steps. Goal breakdowns work independently of time fields.
+- Kept backup schema 2 and format 1. To reproduce the upgrade test, build the v5.19 tag separately, then run `FOCUSFLOW_BASELINE_BATCH=26 node tests/upgrade-from-19.cjs /path/to/focusflow_v5_19.html` after the V5.20 build.
+
 # Portfolio release
 
 - Added a project page and interactive screenshot gallery with fictional coursework.

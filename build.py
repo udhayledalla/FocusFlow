@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'src'
-STANDALONE = ROOT / 'focusflow_v5_19.html'
+STANDALONE = ROOT / 'focusflow_v5_20.html'
 
 
 def render(demo=False):

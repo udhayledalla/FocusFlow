@@ -76,6 +76,8 @@ FF.saveTask=event=>{
  try{
   const read=id=>document.getElementById(id).value;
   FF.readSubtaskEditor();const fields={title:read('v5TaskName').trim(),description:read('v5TaskDescription').trim(),date:read('v5TaskDate'),time:read('v5TaskTime'),duration:Number(read('ffDuration')),priority:read('v5TaskPriority'),tags:[...new Set(read('qTaskTags').split(',').map(s=>s.trim()).filter(Boolean))],dependsOn:read('qTaskDependency'),actualMinutes:read('sActualMinutes')===''?null:Number(read('sActualMinutes')),subtasks:FF.clone(FF.editSubtasks||[]),reminderLeadMinutes:read('p14TaskReminder')===''?null:Number(read('p14TaskReminder'))};Object.assign(fields,FF.student.readTaskFields(fields));
+  if(!fields.title){document.getElementById('v5TaskName').focus();throw Error('Enter a task title before saving.')}
+  if(fields.time&&!fields.date){document.getElementById('v5TaskDate').focus();throw Error('Choose a date for this start time or clear the time to save in Inbox.')}
   if(!FF.valid.task({...fields,id:v5EditingTask||'new',done:false}))throw Error('Use a title, a valid date (or leave it blank for Inbox), a duration from 5 to 720 minutes, and up to 12 tags of 40 characters.');
   const next=FF.clone(FF.json('focusflowV5Tasks',v5Tasks)),series=FF.json('focusflowTaskSeries',FF.series).map(s=>({...s,skipped:{...s.skipped}}));
   const existing=next.find(t=>t.id===v5EditingTask);if(v5EditingTask&&!existing)throw Error('This task changed in another tab. Close the editor and search for it again.');

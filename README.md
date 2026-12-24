@@ -1,4 +1,4 @@
-# FocusFlow
+# FocusFlow V5.20
 
 **A free, local-first planner for students.** FocusFlow turns a list of assignments, events and habits into a plan for the next study session. It runs in a browser without a sign-up.
 
@@ -57,10 +57,10 @@ Open the [portfolio](http://127.0.0.1:8765/) or the [demo](http://127.0.0.1:8765
 
 1. Choose **Add your first task**, type “Draft the field report” and save.
 2. Open **Planner** to find the task on today's calendar.
-3. Start a **Pomodoro**. Return to the dashboard or try **FocusFlow AI → Local assistant**.
+3. Start a **Pomodoro**. Return to the dashboard or try **Assistant → Local assistant** in the demo.
 4. Use **Settings → Student tools** for subjects and exams.
 
-The standard standalone file, `focusflow_v5_19.html`, is generated alongside the site. Direct-file support varies by browser. The optional [private AI server](AI-SETUP.md) is separate, can incur provider charges and is unnecessary for the demo.
+The standard standalone file, `focusflow_v5_20.html`, is generated alongside the site. Direct-file support varies by browser. The optional [private AI server](AI-SETUP.md) is separate, can incur provider charges and is unnecessary for the demo.
 
 ## Testing
 

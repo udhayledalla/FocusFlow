@@ -1,4 +1,4 @@
-# V5.19 first-use troubleshooting
+# V5.20 first-use troubleshooting
 
 | Symptom | What to do |
 |---|---|
