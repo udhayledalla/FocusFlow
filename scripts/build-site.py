@@ -54,6 +54,8 @@ subprocess.run([sys.executable, root/'scripts/verify-production.py'], check=True
 
 portfolio = root / 'portfolio'
 assets = ('index.html', 'style.css', 'tour.js', 'mark.svg', 'images/valley.webp',
+          'images/tasks.png', 'images/habits.png', 'images/assistant.png',
+          'images/tasks-detail.png', 'images/habits-detail.png', 'images/pomodoro-detail.png',
           'images/dashboard.png', 'images/calendar.png', 'images/pomodoro.png', 'images/study.png')
 files = {name: (portfolio/name).read_bytes() for name in assets}
 font, = re.findall(rb'data:font/woff2;base64,([a-zA-Z0-9+/=]+)', (root/'src/frame.html').read_bytes())

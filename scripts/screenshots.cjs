@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'focusflow_v5_20.html'));
+const html = require('node:child_process').execFileSync('python3',
+  ['-c','from build import render; import sys; sys.stdout.buffer.write(render(demo=True))'],
+  {cwd:root,maxBuffer:4*1024*1024});
 const today = '2026-04-15';
 const day = n => '2026-04-' + String(n).padStart(2, '0');
 const task = (id, title, date, time, extra = {}) => ({
@@ -59,18 +61,33 @@ const data = {
     await page.clock.setFixedTime(new Date(today+'T09:30:00Z'));
     await page.goto('https://focusflow.test/');
     await page.waitForFunction(() => window.FF?.ready);
-    for (const screen of ['dashboard', 'calendar', 'pomodoro', 'study']) {
+    for (const screen of ['dashboard', 'tasks', 'calendar', 'habits', 'pomodoro', 'assistant', 'study']) {
       await page.evaluate(async ({screen, today}) => {
-        applyGlobalTheme(['dashboard', 'pomodoro'].includes(screen) ? 'dark' : 'light');
+        applyGlobalTheme(['dashboard', 'pomodoro', 'assistant'].includes(screen) ? 'dark' : 'light');
         showPage(screen);
         if (screen === 'calendar') FF.calendar.selectDate(today, 'month');
+        if (screen==='assistant') {
+          document.querySelector('#localTopic').value='study';
+          document.querySelector('#localTopic').dispatchEvent(new Event('change'));
+          document.querySelector('#localGoal').value='Biology · Ecology';
+          document.querySelector('#localGenerate').click();
+        }
         document.activeElement?.blur();
         window.scrollTo(0, 0);
         await document.fonts.ready;
-        if (screen === 'calendar') document.querySelector('#v5Calendar').scrollIntoView({block:'center'});
+        const target={calendar:'#v5Calendar', tasks:'#qTaskList', habits:'#qAllHabits',assistant:'#localOutput'}[screen];
+        if(target) document.querySelector(target).scrollIntoView({block:'center'});
       }, {screen, today});
       await page.locator('#'+screen+'Page').waitFor({state:'visible'});
       await page.screenshot({path: path.join(root, 'portfolio/images', screen+'.png'), animations:'disabled'});
+      // Direct detail captures for the small walkthrough panels.
+      const detail = {tasks:[298,58], habits:[298,280], pomodoro:[388,534]}[screen];
+      if (detail) {
+        const [x,y] = detail;
+        if(screen==='pomodoro') await page.evaluate(()=>window.scrollBy(0,40));
+        await page.screenshot({path:path.join(root,'portfolio/images',screen+'-detail.png'),
+          clip:{x,y,width:450,height:334},animations:'disabled'});
+      }
     }
   } finally {
     await browser.close();

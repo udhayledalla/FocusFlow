@@ -106,7 +106,7 @@ async function checkFiles(base) {
     if (shot) await page.screenshot({path:path.join(shot,'project-'+width+'.png')});
   }
   await page.setViewportSize({width:390,height:844});
-  for (const screen of ['calendar','pomodoro','study','dashboard']) {
+  for (const screen of ['tasks','calendar','habits','pomodoro','assistant','study','dashboard']) {
     const button = page.locator('[data-screen="'+screen+'"]');
     await button.press('Enter');
     assert.equal(await button.getAttribute('aria-pressed'),'true');
@@ -124,10 +124,15 @@ async function checkFiles(base) {
     assert(await page.locator('#enlarge').evaluate(el => el === document.activeElement));
   }
   await page.setViewportSize({width:1440,height:900});
-  await page.locator('[data-jump="calendar"]').click();
-  assert.equal(await page.locator('[data-screen="calendar"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('h1').textContent(),'Make your study days feel more organised.');
+  assert.equal(await page.locator('.source').getAttribute('href'),'https://github.com/udhayledalla/FocusFlow');
+  for (const name of ['tasks','calendar','pomodoro']) {
+    await page.locator('[data-jump="'+name+'"]').click();
+    assert.equal(await page.locator('[data-screen="'+name+'"]').getAttribute('aria-pressed'),'true');
+    assert(await page.locator('#enlarge').evaluate(el => el === document.activeElement));
+  }
   console.log('PASS four viewport widths, automated accessibility scan, gallery and keyboard controls');
-  await page.getByRole('link',{name:'Try the demo', exact:true}).click();
+  await page.locator('.hero').getByRole('link',{name:'Launch Demo', exact:true}).click();
   await page.waitForFunction(() => window.FF?.ready);
   assert.equal(new URL(page.url()).pathname, '/app/');
   assert.equal(await page.evaluate(() => v5Tasks.length + habits.length),0);
