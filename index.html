@@ -19,6 +19,9 @@
   <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="tasks" viewBox="0 0 24 24"><path d="m2 6 2 2 4-5M11 6h11M2 14l2 2 4-5M11 14h11M11 21h11"/></symbol>
+  <symbol id="habit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></symbol>
   <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
   <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 12 3-4m3-2 2-2"/></symbol>
@@ -35,89 +38,93 @@
   <div class="landscape">
     <div class="hero wrap">
       <div class="tagline">Built by a student, for students.</div>
-      <h1>Focus<em>Flow</em></h1>
-      <p>A student planner that brings assignments, habits,<br class="wide"> and focus sessions into one daily workspace.</p>
+      <h1>Make your study days <span>feel more <em>organised.</em></span></h1>
+      <p>FocusFlow brings tasks, habits, planning and focused study sessions together in one free workspace built with students in mind.</p>
       <div class="actions">
-        <a class="btn dark" href="./app/">Try the demo <svg aria-hidden="true"><use href="#open"/></svg></a>
-        <a class="btn outline" href="#tour">Explore the project <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="btn dark" href="./app/">Launch Demo <svg aria-hidden="true"><use href="#open"/></svg></a>
         <a class="btn outline source" href="https://github.com/udhayledalla/FocusFlow" rel="noreferrer">View on GitHub <svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
     </div>
     <section id="tour" aria-label="Screenshot tour" class="gallery">
       <div class="frame">
         <button id="enlarge" aria-label="Enlarge dashboard screenshot" type="button">
-          <img id="screen" src="./images/dashboard.png" alt="A dark dashboard shows the field report as the next priority and a button to start a focus session." width="1360" height="880">
+          <img id="screen" fetchpriority="high" src="./images/dashboard.png" alt="A dark dashboard shows the field report as the next priority and a button to start a focus session." width="1360" height="880">
           <span class="enlarge-icon"><svg aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div class="selectors" role="group" aria-label="Select a screenshot">
         <button type="button" data-screen="dashboard" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>Dashboard</button>
+        <button type="button" data-screen="tasks" aria-pressed="false"><svg aria-hidden="true"><use href="#tasks"/></svg>Tasks</button>
         <button type="button" data-screen="calendar" aria-pressed="false"><svg aria-hidden="true"><use href="#date"/></svg>Planner</button>
-        <button type="button" data-screen="pomodoro" aria-pressed="false"><svg aria-hidden="true"><use href="#timer"/></svg>Timer</button>
+        <button type="button" data-screen="habits" aria-pressed="false"><svg aria-hidden="true"><use href="#habit"/></svg>Habits</button>
+        <button type="button" data-screen="pomodoro" aria-pressed="false"><svg aria-hidden="true"><use href="#timer"/></svg>Pomodoro</button>
+        <button type="button" data-screen="assistant" aria-pressed="false"><svg aria-hidden="true"><use href="#chat"/></svg>Assistant</button>
         <button type="button" data-screen="study" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg>Study</button>
       </div>
       <p class="caption" aria-live="polite">Pick three priorities and start with the first one.</p>
-      <p class="sample">Screenshots use fictional study records. The demo opens your own browser workspace.</p>
-      <noscript><p>View the <a href="./images/calendar.png">planner</a>, <a href="./images/pomodoro.png">timer</a> and <a href="./images/study.png">study</a> screenshots.</p></noscript>
+      <p class="sample">Choose a screen, then select the image to enlarge it. These examples use fictional coursework.</p>
+      <noscript><p>Open a screenshot • <a href="./images/dashboard.png">Dashboard</a> · <a href="./images/tasks.png">Tasks</a> · <a href="./images/calendar.png">Planner</a> · <a href="./images/habits.png">Habits</a> · <a href="./images/pomodoro.png">Pomodoro</a> · <a href="./images/assistant.png">Assistant</a> · <a href="./images/study.png">Study</a></p></noscript>
     </section>
   </div>
   <section id="features" class="section wrap">
-    <div class="eyebrow">Features</div>
-    <h2>From a deadline to a <em>study session.</em></h2>
+    <div class="eyebrow">How it works</div>
+    <h2 id="walkthrough">From a deadline to a <em>study session.</em></h2>
     <div class="features">
       <article>
-        <svg aria-hidden="true"><use href="#date"/></svg>
-        <h3>Find a time that fits</h3>
-        <p>Imagine a field report due on Friday and rehearsal on Wednesday. Add both to the planner. The schedule preview looks for a free block around timed events and lets you review it before saving.</p>
-        <button type="button" class="text-link" data-jump="calendar">See the planner <svg aria-hidden="true"><use href="#open"/></svg></button>
+        <img src="./images/tasks-detail.png" width="450" height="334" loading="lazy" decoding="async" alt="A biology assignment with a start time, due date and controls to edit or reschedule it.">
+        <div class="eyebrow">Step 01</div>
+        <h3>Organise your day.</h3>
+        <p>Choose <b>Add your first task</b> and save “Draft the field report”. In Tasks, add a few smaller steps or move the work to a better time.</p>
+        <button type="button" class="text-link" data-jump="tasks">See task manager <svg aria-hidden="true"><use href="#open"/></svg></button>
       </article>
       <article>
-        <svg aria-hidden="true"><use href="#timer"/></svg>
-        <h3>Work in short blocks</h3>
-        <p>Choose a priority, start a Pomodoro and note distractions as they come up. Pause for a break or switch to an immersive timer. Completed sessions appear in focus history.</p>
+        <img src="./images/habits-detail.png" width="450" height="334" loading="lazy" decoding="async" alt="Weekly check-ins for journaling and walking.">
+        <div class="eyebrow">Step 02</div>
+        <h3>Build consistent habits.</h3>
+        <p>Add a habit like reading for ten minutes. Check it off in Habits, then open Planner to see how it fits around classes and deadlines.</p>
+        <button type="button" class="text-link" data-jump="calendar">See the calendar <svg aria-hidden="true"><use href="#open"/></svg></button>
+      </article>
+      <article>
+        <img src="./images/pomodoro-detail.png" width="450" height="334" loading="lazy" decoding="async" alt="A 25-minute focus block with the Start timer button.">
+        <div class="eyebrow">Step 03</div>
+        <h3>Focus on studying.</h3>
+        <p>Choose 25 minutes in Pomodoro and press <b>Start timer</b>. Write the first paragraph. When the timer finishes, take a break and review the session in Focus.</p>
         <button type="button" class="text-link" data-jump="pomodoro">See the timer <svg aria-hidden="true"><use href="#open"/></svg></button>
       </article>
-      <article>
-        <svg aria-hidden="true"><use href="#book"/></svg>
-        <h3>Review the week</h3>
-        <p>Turn on Student tools to connect assignments to subjects and track revision for exams. Compare recorded minutes with weekly goals, then decide what needs another session.</p>
-        <button type="button" class="text-link" data-jump="study">See study tools <svg aria-hidden="true"><use href="#open"/></svg></button>
-      </article>
     </div>
-    <section class="tip" aria-labelledby="walkthrough">
-      <h3 id="walkthrough">Demo walkthrough</h3>
-      <ol>
-        <li>Choose <b>Add your first task</b> and save “Draft the field report”.</li>
-        <li>Open <b>Planner</b> to find it on today’s calendar.</li>
-        <li>Start a <b>Pomodoro</b> and write the first paragraph.</li>
-      </ol>
-      <a class="btn dark" href="./app/">Open demo <svg aria-hidden="true"><use href="#open"/></svg></a>
-    </section>
+    <div class="tip">
+      <strong>Try it yourself</strong>
+      <p>The demo opens in your browser. No account or payment required.</p>
+      <a class="btn dark" href="./app/">Launch Demo <svg aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
   </section>
   <section id="development" class="section wrap split">
     <div>
       <div class="eyebrow">Development</div>
-      <h2>How FocusFlow <em>came to life.</em></h2>
-      <p>I started with a question I face as a student. If I’ve got 25 minutes before my next class and a report due on Friday, what can I finish now?</p>
-      <p>A due date tells me when to hand in the report. I still need to pick a first step, find a gap in my day and get started. That’s why FocusFlow brings tasks, the planner and a focus timer together.</p>
-      <p>For the public demo, I wanted students to try that whole sequence for free, without creating an account or sharing their schedules.</p>
-      <p><strong>AI-assisted development.</strong> I set the project priorities. OpenAI Codex helped review code, build this portfolio, add demo safeguards, write documentation and run tests. An AI image tool created the mountain landscape. The screenshots show the working app with fictional tasks.</p>
+      <h2>Why I built <em>FocusFlow</em></h2>
+      <p>A report is due on Friday. I have 25 minutes before my next class. What can I finish now?</p>
+      <p>That question shaped FocusFlow. A deadline tells me when to hand something in. I still need to choose a first step, fit it around classes and keep up with smaller routines like daily revision.</p>
+      <p>I wanted a free workspace where a student could go from “write the report” to “draft the first paragraph” and start a timer without switching apps or creating an account.</p>
     </div>
     <ol class="process">
-      <li><h3>One file for the app</h3><p>A Python build combines HTML, CSS and JavaScript modules into one document. It embeds the font and icons and generates a browser security policy for that exact script.</p></li>
-      <li><h3>A calendar that checks twice</h3><p>A suggested time can go stale while a student is reviewing it. The planner checks the saved events again before applying a schedule so a new conflict can stop the save.</p></li>
-      <li><h3>Testing what can go wrong</h3><p>Playwright tests use disposable workspaces to exercise interrupted saves, competing tabs and invalid backups. Other checks cover keyboard navigation and the layout at phone and desktop widths.</p></li>
+      <li><h3>Keeping a plan realistic</h3><p>A time slot can fill up while a student is reviewing a suggestion. FocusFlow checks the calendar again before saving, so a new event can stop a conflicting plan.</p></li>
+      <li><h3>Protecting student work</h3><p>The tricky cases included two open tabs, an interrupted save and an invalid backup. Automated tests use fictional records to check recovery without risking anyone’s coursework.</p></li>
+      <li><h3>What publishing taught me</h3><p>A feature can work locally and still fail on the published site. Hosting FocusFlow under a project folder meant fixing how the demo found its settings and testing the public link in a fresh browser.</p></li>
     </ol>
+    <aside class="credits">
+      <h3>My role and AI assistance</h3>
+      <p>I set the priorities for the project and the free demo. OpenAI Codex helped write and review code, build this portfolio, test the app and publish it. An AI image tool created the mountains. The screenshots come directly from FocusFlow.</p>
+    </aside>
   </section>
   <section id="privacy" class="section wrap split">
     <div>
       <div class="eyebrow">Privacy</div>
-      <h2>Your data stays<br>in <em>your browser.</em></h2>
+      <h2>Your workspace is <em>local-first.</em></h2>
       <a class="btn dark" href="./app/">Try FocusFlow <svg aria-hidden="true"><use href="#open"/></svg></a>
     </div>
     <div class="privacy-copy">
       <h3>Use examples in the demo</h3>
-      <p>Anyone sharing this browser profile can see the same records. Clearing site data can erase them. Export a backup in Settings before switching devices or addresses. Backups are readable JSON files, so keep them private.</p>
+      <p>FocusFlow saves tasks, habits and focus history in this browser’s local storage. Other people using this browser profile can see those records. Clearing site data can erase them. Export a backup in Settings before switching devices or addresses. Backups are readable JSON files, so keep them private.</p>
       <h3>What connects to the internet</h3>
       <p>The host receives ordinary web requests. The workspace has no analytics service or cloud sync. The local assistant uses rules on your device and reads records only with your permission. Live AI is off here.</p>
       <p>Loading a break player contacts Spotify or Apple Music. Those providers have their own privacy policies. The music player is optional.</p>
@@ -129,9 +136,10 @@
   <a href="https://github.com/udhayledalla/FocusFlow" rel="noreferrer">GitHub</a>
   <a href="./app/">Launch demo</a>
   <a href="#privacy">Privacy</a>
+  <a href="https://github.com/udhayledalla/FocusFlow/issues" rel="noreferrer">Feedback on GitHub</a>
   <a href="./licenses.txt">Third-party licenses</a>
   <a href="#top">Back to top</a>
-  <small>Records stay in this browser profile. Use fictional tasks on shared devices.</small>
+  <small>Use sample data on shared devices. GitHub feedback is public. Leave private details and backups out of reports.</small>
 </footer>
 <dialog aria-label="Full screenshot" id="viewer">
   <form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form>
